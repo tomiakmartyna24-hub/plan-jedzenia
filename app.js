@@ -12,28 +12,28 @@ const STORAGE_KEYS = {
   cardio: 'pj_cardio_v1',
   watchSteps: 'pj_watch_steps_v1',
   treadmill: 'pj_treadmill_v1',
-  workouts: 'pj_workouts_v1',
+  workouts: 'pj_workouts_v2',
   workoutHistory: 'pj_workout_history_v1',
   planVersion: 'pj_plan_version_v1'
 };
 
 const DEFAULT_WORKOUTS = [
   {
-    id: 'tr-a',
-    name: 'Trening A (Dół)',
+    id: 'tr-leg',
+    name: 'Leg day',
     exercises: [
-      { id: 'ex-1', name: 'Hip Thrust', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
-      { id: 'ex-2', name: 'RDL (Martwy ciąg rumuński)', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
-      { id: 'ex-3', name: 'Przysiad bułgarski', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] }
+      { id: 'ex-1', name: 'Smith Machine RDL', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
+      { id: 'ex-2', name: 'Cable Glute Kick Back', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
+      { id: 'ex-3', name: 'Leaning Forward Seated Hip Abduction', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] }
     ]
   },
   {
-    id: 'tr-b',
-    name: 'Trening B (Góra)',
+    id: 'tr-upper',
+    name: 'Upper day',
     exercises: [
-      { id: 'ex-4', name: 'Ściąganie drążka górnego', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
-      { id: 'ex-5', name: 'Wyciskanie hantli na skosie', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
-      { id: 'ex-6', name: 'Wznosy bokiem hantli', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] }
+      { id: 'ex-4', name: 'Lat Pulldown', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
+      { id: 'ex-5', name: 'Incline Dumbbell Press', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] },
+      { id: 'ex-6', name: 'Lateral Raises', sets: [{ kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }, { kg: '', reps: '', done: false }] }
     ]
   }
 ];
@@ -70,9 +70,12 @@ function saveJSON(key, val) {
   }
 }
 
-function todayKey() {
-  const d = new Date();
+function dateKeyFromDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function todayKey() {
+  return dateKeyFromDate(new Date());
 }
 
 function escapeHTML(str) {
@@ -88,7 +91,13 @@ function formatNum(n) {
   return Math.round(n).toLocaleString('pl-PL');
 }
 
-/* ---------- DARK MODE TOGGLE (Modern Web Guidance pattern) ---------- */
+function formatKg(val) {
+  const num = parseFloat(String(val).replace(',', '.'));
+  if (!Number.isFinite(num)) return '';
+  return Number.isInteger(num) ? String(num) : num.toFixed(1).replace('.', ',');
+}
+
+/* ---------- DARK MODE TOGGLE ---------- */
 function getEffectiveTheme() {
   const stored = localStorage.getItem(STORAGE_KEYS.colorScheme);
   if (stored === 'dark' || stored === 'light') return stored;
@@ -98,7 +107,7 @@ function getEffectiveTheme() {
 function syncThemeColorMeta() {
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.content = getEffectiveTheme() === 'dark' ? '#111614' : '#2D6A4F';
+    metaTheme.content = getEffectiveTheme() === 'dark' ? '#0A0A0C' : '#F2F2F7';
   }
 }
 
@@ -196,7 +205,6 @@ async function loadPlan(forceFresh = false) {
 
     const prevVer = localStorage.getItem(STORAGE_KEYS.planVersion);
     if (prevVer && prevVer !== planData.version) {
-      // Only reset checkboxes when a new week is published (not minor -v2 bump of same week)
       if (!prevVer.startsWith(planData.version.slice(0, 10))) {
         localStorage.removeItem(STORAGE_KEYS.eaten);
         localStorage.removeItem(STORAGE_KEYS.shopChecked);
@@ -237,7 +245,7 @@ function renderMealsTab() {
   );
   if (planData.favoriteRecipes && planData.favoriteRecipes.length) {
     dayButtons.push(
-      `<button type="button" class="pill-btn ${activeDayId === 'favorites' ? 'active' : ''}" role="tab" aria-selected="${activeDayId === 'favorites'}" data-day="favorites">❤️ Ulubione</button>`
+      `<button type="button" class="pill-btn ${activeDayId === 'favorites' ? 'active' : ''}" role="tab" aria-selected="${activeDayId === 'favorites'}" data-day="favorites">Ulubione</button>`
     );
   }
   pillsEl.innerHTML = dayButtons.join('');
@@ -248,8 +256,8 @@ function renderMealsTab() {
   if (activeDayId === 'favorites') {
     summaryEl.innerHTML = `
       <div class="summary-top" style="margin-bottom:0">
-        <span class="summary-day-note">Twoja baza sprawdzonych przepisów (${planData.favoriteRecipes.length} dań)</span>
-        <span class="summary-kcal">❤️ Ulubione</span>
+        <span class="muted-meta">Baza Twoich sprawdzonych przepisów (${planData.favoriteRecipes.length} dań)</span>
+        <span class="summary-kcal">Ulubione</span>
       </div>
     `;
     listEl.innerHTML = planData.favoriteRecipes
@@ -274,7 +282,7 @@ function renderMealsTab() {
 
   summaryEl.innerHTML = `
     <div class="summary-top">
-      <span class="summary-day-note">${escapeHTML(day.mode)}</span>
+      <span class="muted-meta">${escapeHTML(day.mode)}</span>
       <span class="summary-kcal">${day.totals.kcal} kcal</span>
     </div>
     <div class="macro-grid">
@@ -293,7 +301,7 @@ function renderMealsTab() {
     </div>
     <div class="eaten-bar-wrap">
       <div class="eaten-bar-label">
-        <span>Zjedzone: ${eatenCount} / ${day.meals.length} posiłków</span>
+        <span>Zjedzone: ${eatenCount} / ${day.meals.length}</span>
         <span>${eatenKcal} / ${day.totals.kcal} kcal</span>
       </div>
       <div class="progress-track">
@@ -315,7 +323,7 @@ function renderRecipeCard(m, showCheck, isEaten) {
   const steps = m.steps && m.steps.length
     ? `<ol class="recipe-steps">${m.steps.map((s) => `<li>${escapeHTML(s)}</li>`).join('')}</ol>`
     : '';
-  const tip = m.tip ? `<p class="recipe-tip">💡 ${escapeHTML(m.tip)}</p>` : '';
+  const tip = m.tip ? `<p class="recipe-tip">${escapeHTML(m.tip)}</p>` : '';
   const detailsHtml = steps || tip
     ? `<details><summary>Przygotowanie</summary>${steps}${tip}</details>`
     : '';
@@ -414,7 +422,7 @@ function renderShoppingTab() {
 
   const groupsEl = document.getElementById('shopping-groups');
   if (groups.size === 0) {
-    groupsEl.innerHTML = `<div class="shop-group"><p style="margin:0.4rem 0;color:var(--text-muted);text-align:center;">🎉 Wszystko z tej listy już kupione!</p></div>`;
+    groupsEl.innerHTML = `<div class="shop-group"><p style="margin:0.4rem 0;color:var(--text-muted);text-align:center;">Wszystko z tej listy już kupione!</p></div>`;
     return;
   }
 
@@ -490,7 +498,7 @@ document.getElementById('custom-item-form').addEventListener('submit', (e) => {
   renderShoppingTab();
 });
 
-/* ---------- TAB 3: WORKOUT LOG ---------- */
+/* ---------- TAB 3: WORKOUT LOG + PROGRESSION + PR ---------- */
 function getWorkouts() {
   const saved = loadJSON(STORAGE_KEYS.workouts, null);
   if (saved && Array.isArray(saved) && saved.length > 0) return saved;
@@ -498,27 +506,128 @@ function getWorkouts() {
   return structuredClone(DEFAULT_WORKOUTS);
 }
 
-function getLastExerciseSummary(exName) {
-  const history = loadJSON(STORAGE_KEYS.workoutHistory, []);
+function estimate1RM(kg, reps) {
+  if (!kg || !reps || kg <= 0 || reps <= 0) return 0;
+  return kg * (1 + reps / 30);
+}
+
+function getExerciseStatsFromHistory(exName, history) {
   const norm = exName.trim().toLowerCase();
+  let lastSessionSets = null;
+  let lastDate = null;
+  let best1RM = 0;
+  let bestKg = 0;
+
   for (const session of history) {
     const found = (session.exercises || []).find((ex) => ex.name.trim().toLowerCase() === norm);
-    if (found && found.sets && found.sets.length) {
-      const summary = found.sets
-        .filter((s) => s.kg || s.reps)
-        .map((s) => `${s.kg || '?'}kg×${s.reps || '?'}`)
-        .join(', ');
-      if (summary) return `${session.date}: ${summary}`;
+    if (!found || !found.sets) continue;
+    const validSets = found.sets.filter((s) => parseFloat(s.kg) > 0 && parseInt(s.reps, 10) > 0);
+    if (!validSets.length) continue;
+
+    if (!lastSessionSets) {
+      lastSessionSets = found.sets;
+      lastDate = session.date;
+    }
+
+    for (const s of validSets) {
+      const k = parseFloat(s.kg);
+      const r = parseInt(s.reps, 10);
+      const orm = estimate1RM(k, r);
+      if (orm > best1RM) best1RM = orm;
+      if (k > bestKg) bestKg = k;
     }
   }
-  return null;
+
+  return { lastSessionSets, lastDate, best1RM, bestKg };
+}
+
+function evaluateSetProgression(kgRaw, repsRaw, setIndex, stats) {
+  const kg = parseFloat(String(kgRaw).replace(',', '.'));
+  const reps = parseInt(repsRaw, 10);
+  if (!Number.isFinite(kg) || kg <= 0 || !Number.isFinite(reps) || reps <= 0) {
+    return { progressed: false, progLabel: '', isPR: false };
+  }
+
+  let progressed = false;
+  let progLabel = '';
+
+  if (stats.lastSessionSets && stats.lastSessionSets.length > 0) {
+    const ref = stats.lastSessionSets[setIndex] || stats.lastSessionSets[stats.lastSessionSets.length - 1];
+    const refKg = parseFloat(String(ref?.kg || '').replace(',', '.'));
+    const refReps = parseInt(ref?.reps || '', 10);
+
+    if (Number.isFinite(refKg) && refKg > 0) {
+      if (kg > refKg) {
+        const diff = kg - refKg;
+        progressed = true;
+        progLabel = `↑ +${formatKg(diff)} kg`;
+      } else if (kg === refKg && Number.isFinite(refReps) && reps > refReps) {
+        progressed = true;
+        progLabel = `↑ +${reps - refReps} powt.`;
+      }
+    }
+  }
+
+  const cur1RM = estimate1RM(kg, reps);
+  const isPR = stats.best1RM > 0 && (cur1RM > stats.best1RM + 0.05 || kg > stats.bestKg);
+
+  return { progressed, progLabel, isPR };
+}
+
+function renderWeekStrip(history) {
+  const now = new Date();
+  const dayOfWeek = (now.getDay() + 6) % 7; // Mon=0 .. Sun=6
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - dayOfWeek);
+
+  const letters = ['P', 'W', 'Ś', 'C', 'P', 'S', 'N'];
+  const weekKeys = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    weekKeys.push({ key: dateKeyFromDate(d), num: d.getDate(), letter: letters[i] });
+  }
+
+  const workedSet = new Set(history.map((h) => h.date));
+  const weekKeySet = new Set(weekKeys.map((w) => w.key));
+  const thisWeekSessions = history.filter((h) => weekKeySet.has(h.date));
+  const tKey = todayKey();
+
+  const daysHtml = weekKeys
+    .map((w) => {
+      const isToday = w.key === tKey;
+      const isWorked = workedSet.has(w.key);
+      const cls = isWorked ? 'worked' : isToday ? 'today' : '';
+      return `
+        <div class="week-day-col">
+          <span class="week-day-letter">${w.letter}</span>
+          <span class="week-day-circle ${cls}">${w.num}</span>
+        </div>
+      `;
+    })
+    .join('');
+
+  const weekSummary = thisWeekSessions.length
+    ? `${thisWeekSessions.length} ${thisWeekSessions.length === 1 ? 'trening' : 'treningi'} w tym tygodniu`
+    : 'Brak zapisanych treningów w tym tygodniu';
+
+  document.getElementById('week-strip-card').innerHTML = `
+    <div class="week-head">
+      <strong>Ten tydzień</strong>
+      <span class="muted-meta">${escapeHTML(weekSummary)}</span>
+    </div>
+    <div class="week-days">${daysHtml}</div>
+  `;
 }
 
 function renderWorkoutTab() {
   const workouts = getWorkouts();
+  const history = loadJSON(STORAGE_KEYS.workoutHistory, []);
   if (!activeWorkoutId || !workouts.some((w) => w.id === activeWorkoutId)) {
     activeWorkoutId = workouts[0].id;
   }
+
+  renderWeekStrip(history);
 
   const pillsEl = document.getElementById('workout-day-pills');
   pillsEl.innerHTML = [
@@ -531,32 +640,62 @@ function renderWorkoutTab() {
   const cur = workouts.find((w) => w.id === activeWorkoutId) || workouts[0];
   document.getElementById('workout-active-name').textContent = cur.name;
 
+  // Compute live tonnage, sets & PRs
+  let liveVolume = 0;
+  let liveSets = 0;
+  let livePRs = 0;
+
   const exListEl = document.getElementById('workout-exercises');
   if (cur.exercises.length === 0) {
-    exListEl.innerHTML = `<div class="exercise-card"><p style="margin:0;color:var(--text-muted);text-align:center;">Dodaj pierwsze ćwiczenie poniżej 👇</p></div>`;
+    exListEl.innerHTML = `<div class="exercise-card"><p class="muted-meta" style="text-align:center;">Dodaj pierwsze ćwiczenie poniżej</p></div>`;
   } else {
     exListEl.innerHTML = cur.exercises
       .map((ex) => {
-        const last = getLastExerciseSummary(ex.name);
+        const stats = getExerciseStatsFromHistory(ex.name, history);
+        const lastLine = stats.lastSessionSets
+          ? stats.lastSessionSets
+              .filter((s) => s.kg || s.reps)
+              .map((s) => `${s.kg || '?'}×${s.reps || '?'}`)
+              .join(', ')
+          : '';
+
+        let exHasPR = false;
         const setsHtml = ex.sets
-          .map(
-            (s, idx) => `
-              <div class="set-row ${s.done ? 'done' : ''}">
+          .map((s, idx) => {
+            const k = parseFloat(String(s.kg).replace(',', '.'));
+            const r = parseInt(s.reps, 10);
+            if (Number.isFinite(k) && k > 0 && Number.isFinite(r) && r > 0) {
+              liveVolume += k * r;
+              liveSets += 1;
+            }
+            const ev = evaluateSetProgression(s.kg, s.reps, idx, stats);
+            if (ev.isPR) exHasPR = true;
+
+            const badges = [];
+            if (ev.progressed) badges.push(`<span class="badge prog">${escapeHTML(ev.progLabel)}</span>`);
+            if (ev.isPR) badges.push(`<span class="badge pr">1RM</span>`);
+
+            return `
+              <div class="set-row ${s.done ? 'done' : ''} ${ev.progressed ? 'progressed' : ''}">
                 <span class="set-num">S${idx + 1}</span>
                 <input class="set-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="${escapeHTML(s.kg)}" data-ex="${escapeHTML(ex.id)}" data-set="${idx}" data-field="kg" aria-label="Ciężar kg seria ${idx + 1}" />
                 <input class="set-input" type="number" inputmode="numeric" min="0" placeholder="powt." value="${escapeHTML(s.reps)}" data-ex="${escapeHTML(ex.id)}" data-set="${idx}" data-field="reps" aria-label="Powtórzenia seria ${idx + 1}" />
                 <button type="button" class="set-done-btn" data-toggle-set="${escapeHTML(ex.id)}:${idx}" aria-label="Oznacz serię ${idx + 1} jako wykonaną">✓</button>
+                ${badges.length ? `<div class="set-badges">${badges.join('')}</div>` : ''}
               </div>
-            `
-          )
+            `;
+          })
           .join('');
+
+        if (exHasPR) livePRs += 1;
+
         return `
           <article class="exercise-card">
             <div class="exercise-head">
               <h3>${escapeHTML(ex.name)}</h3>
               <button type="button" class="delete-custom-btn" data-del-ex="${escapeHTML(ex.id)}" aria-label="Usuń ćwiczenie ${escapeHTML(ex.name)}">✕</button>
             </div>
-            ${last ? `<div class="last-result">⏮️ Ostatnio (${escapeHTML(last)})</div>` : ''}
+            ${lastLine ? `<div class="last-result">Ostatnio (${escapeHTML(stats.lastDate)}): ${escapeHTML(lastLine)}</div>` : ''}
             <div class="sets-list">${setsHtml}</div>
             <div class="exercise-footer">
               <button type="button" class="chip-btn" data-add-set="${escapeHTML(ex.id)}">+ Seria</button>
@@ -568,23 +707,57 @@ function renderWorkoutTab() {
       .join('');
   }
 
-  // Render history
-  const history = loadJSON(STORAGE_KEYS.workoutHistory, []);
+  const liveStatsEl = document.getElementById('workout-live-stats');
+  liveStatsEl.innerHTML = `${formatNum(liveVolume)} kg · ${liveSets} serii${livePRs > 0 ? ` · <span class="stat-gold">${livePRs} ${livePRs === 1 ? 'PR' : 'PRs'}</span>` : ''}`;
+
+  // Feed-style History (exact screenshot inspiration!)
   const histEl = document.getElementById('workout-history-list');
   if (history.length === 0) {
-    histEl.innerHTML = `<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">Brak zapisanych treningów. Kliknij „Zapisz dzisiejszy trening” po skończeniu!</p>`;
+    histEl.innerHTML = `<div class="feed-card"><p class="muted-meta" style="text-align:center;">Zapisz swój pierwszy trening powyżej, a pojawi się tutaj z tonażem i odznakami PR.</p></div>`;
   } else {
     histEl.innerHTML = history
       .slice(0, 12)
       .map((h) => {
-        const lines = (h.exercises || [])
+        const rowsHtml = (h.exercises || [])
           .map((ex) => {
-            const s = ex.sets.filter((x) => x.kg || x.reps).map((x) => `${x.kg || '?'}×${x.reps || '?'}`).join(', ');
-            return s ? `<div>${escapeHTML(ex.name)}: <strong>${escapeHTML(s)}</strong></div>` : '';
+            const valid = (ex.sets || []).filter((s) => parseFloat(s.kg) > 0 && parseInt(s.reps, 10) > 0);
+            if (!valid.length) return '';
+            // Show best set of that exercise (like 80 × 8 + 1RM badge)
+            let best = valid[0];
+            valid.forEach((s) => {
+              if (estimate1RM(parseFloat(s.kg), parseInt(s.reps, 10)) > estimate1RM(parseFloat(best.kg), parseInt(best.reps, 10))) {
+                best = s;
+              }
+            });
+            return `
+              <div class="feed-row">
+                <span class="feed-row-name">${escapeHTML(ex.name)}</span>
+                <span class="feed-row-val">
+                  <span>${formatKg(best.kg)} × ${escapeHTML(best.reps)}</span>
+                  ${ex.hadPR ? `<span class="badge pr">1RM</span>` : ''}
+                </span>
+              </div>
+            `;
           })
           .filter(Boolean)
           .join('');
-        return `<div class="history-entry"><strong>${escapeHTML(h.date)} · ${escapeHTML(h.name)}</strong>${lines}</div>`;
+
+        return `
+          <article class="feed-card">
+            <div class="feed-header">
+              <div class="avatar-circle" aria-hidden="true">MT</div>
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;">Martyna Tomiak</div>
+                <div class="muted-meta">${escapeHTML(h.date)}</div>
+              </div>
+            </div>
+            <div class="feed-title">${escapeHTML(h.name)}</div>
+            <div class="feed-stats">
+              <strong>${formatNum(h.volume || 0)}</strong> kg · <strong>${h.totalSets || 0}</strong> serii${h.prCount ? ` · <span class="stat-gold">${h.prCount} ${h.prCount === 1 ? 'PR' : 'PRs'}</span>` : ''}
+            </div>
+            <div class="feed-rows">${rowsHtml}</div>
+          </article>
+        `;
       })
       .join('');
   }
@@ -594,7 +767,7 @@ document.getElementById('workout-day-pills').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-wday]');
   if (!btn) return;
   if (btn.dataset.wday === '__add__') {
-    const name = prompt('Nazwa nowego dnia treningowego (np. Trening C - Pośladki):');
+    const name = prompt('Nazwa nowego dnia treningowego (np. Glutes & Core):');
     if (!name || !name.trim()) return;
     const workouts = getWorkouts();
     const newDay = { id: `tr-${Date.now()}`, name: name.trim(), exercises: [] };
@@ -641,6 +814,7 @@ document.getElementById('add-exercise-form').addEventListener('submit', (e) => {
   renderWorkoutTab();
 });
 
+// Live update progression badges without losing focus!
 document.getElementById('workout-exercises').addEventListener('input', (e) => {
   const inp = e.target.closest('input[data-ex]');
   if (!inp) return;
@@ -648,8 +822,32 @@ document.getElementById('workout-exercises').addEventListener('input', (e) => {
   const cur = workouts.find((w) => w.id === activeWorkoutId);
   const ex = cur && cur.exercises.find((x) => x.id === inp.dataset.ex);
   if (!ex) return;
-  ex.sets[Number(inp.dataset.set)][inp.dataset.field] = inp.value;
+  const setIdx = Number(inp.dataset.set);
+  ex.sets[setIdx][inp.dataset.field] = inp.value;
   saveJSON(STORAGE_KEYS.workouts, workouts);
+
+  // Update badges in-place for this set row so typing stays smooth
+  const history = loadJSON(STORAGE_KEYS.workoutHistory, []);
+  const stats = getExerciseStatsFromHistory(ex.name, history);
+  const s = ex.sets[setIdx];
+  const ev = evaluateSetProgression(s.kg, s.reps, setIdx, stats);
+
+  const row = inp.closest('.set-row');
+  row.classList.toggle('progressed', ev.progressed);
+  let badgeWrap = row.querySelector('.set-badges');
+  const badges = [];
+  if (ev.progressed) badges.push(`<span class="badge prog">${escapeHTML(ev.progLabel)}</span>`);
+  if (ev.isPR) badges.push(`<span class="badge pr">1RM</span>`);
+  if (badges.length) {
+    if (!badgeWrap) {
+      badgeWrap = document.createElement('div');
+      badgeWrap.className = 'set-badges';
+      row.appendChild(badgeWrap);
+    }
+    badgeWrap.innerHTML = badges.join('');
+  } else if (badgeWrap) {
+    badgeWrap.remove();
+  }
 });
 
 document.getElementById('workout-exercises').addEventListener('click', (e) => {
@@ -707,34 +905,55 @@ document.getElementById('save-workout-btn').addEventListener('click', () => {
   const cur = workouts.find((w) => w.id === activeWorkoutId);
   if (!cur) return;
 
-  const hasData = cur.exercises.some((ex) => ex.sets.some((s) => s.kg || s.reps));
+  const hasData = cur.exercises.some((ex) => ex.sets.some((s) => parseFloat(s.kg) > 0 && parseInt(s.reps, 10) > 0));
   const statusEl = document.getElementById('workout-save-status');
   if (!hasData) {
-    statusEl.textContent = 'Wpisz najpierw ciężar lub powtórzenia w choć jednym ćwiczeniu.';
+    statusEl.textContent = 'Wpisz ciężar i powtórzenia w przynajmniej jednej serii.';
     return;
   }
 
   const history = loadJSON(STORAGE_KEYS.workoutHistory, []);
+  let volume = 0;
+  let totalSets = 0;
+  let prCount = 0;
+
+  const savedExercises = cur.exercises.map((ex) => {
+    const stats = getExerciseStatsFromHistory(ex.name, history);
+    let hadPR = false;
+    ex.sets.forEach((s, idx) => {
+      const k = parseFloat(String(s.kg).replace(',', '.'));
+      const r = parseInt(s.reps, 10);
+      if (Number.isFinite(k) && k > 0 && Number.isFinite(r) && r > 0) {
+        volume += k * r;
+        totalSets += 1;
+        if (evaluateSetProgression(s.kg, s.reps, idx, stats).isPR) hadPR = true;
+      }
+    });
+    if (hadPR) prCount += 1;
+    return { name: ex.name, sets: structuredClone(ex.sets), hadPR };
+  });
+
   history.unshift({
     id: `hist-${Date.now()}`,
     date: todayKey(),
     name: cur.name,
-    exercises: structuredClone(cur.exercises)
+    volume: Math.round(volume),
+    totalSets,
+    prCount,
+    exercises: savedExercises
   });
   saveJSON(STORAGE_KEYS.workoutHistory, history.slice(0, 60));
 
-  // Uncheck "done" flags so next session starts clean with values ready to edit
   cur.exercises.forEach((ex) => ex.sets.forEach((s) => { s.done = false; }));
   saveJSON(STORAGE_KEYS.workouts, workouts);
 
   renderWorkoutTab();
-  statusEl.textContent = '✓ Trening zapisany! Następnym razem podpowie te wyniki.';
+  statusEl.textContent = `Zapisano! ${formatNum(volume)} kg · ${totalSets} serii${prCount ? ` · ${prCount} PR` : ''}`;
   setTimeout(() => { statusEl.textContent = ''; }, 4000);
 });
 
 /* ---------- TAB 4: TRACKER (STEPS + 163CM TREADMILL + WATER + CARDIO) ---------- */
 function calcTreadmillSteps(minutes, speedKmh, heightCm = USER_HEIGHT_CM) {
-  // Speed-adaptive step length calibrated for 163 cm walking/jogging
   const baseStepM = Math.max(0.42, Math.min(0.78, 0.45 + (speedKmh - 2.0) * 0.065));
   const stepM = baseStepM * (heightCm / 163);
   const distanceM = speedKmh * 1000 * (minutes / 60);
@@ -746,7 +965,6 @@ function renderTrackerTab() {
   const targets = planData.targets;
   const tKey = todayKey();
 
-  // Steps: watch + treadmill segments
   const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
   const watchSteps = Number(watchStore[tKey] || 0);
   const watchInput = document.getElementById('watch-steps-input');
@@ -774,7 +992,6 @@ function renderTrackerTab() {
     })
     .join('');
 
-  // Water
   const waterStore = loadJSON(STORAGE_KEYS.water, {});
   const waterMl = waterStore[tKey] || 0;
   const waterGoal = targets.waterMl || 2500;
@@ -782,7 +999,6 @@ function renderTrackerTab() {
   document.getElementById('water-value').textContent = `${(waterMl / 1000).toFixed(2).replace('.', ',')} L`;
   document.getElementById('water-bar').style.width = `${Math.min(100, Math.round((waterMl / waterGoal) * 100))}%`;
 
-  // Cardio
   const cardioMin = loadJSON(STORAGE_KEYS.cardio, 0);
   const cardioGoal = targets.cardioMinGoal || 150;
   const hrs = Math.floor(cardioMin / 60);
@@ -791,7 +1007,6 @@ function renderTrackerTab() {
   document.getElementById('cardio-value').textContent = hrs > 0 ? `${hrs} h ${mins} min` : `${cardioMin} min`;
   document.getElementById('cardio-bar').style.width = `${Math.min(100, Math.round((cardioMin / cardioGoal) * 100))}%`;
 
-  // Targets info
   document.getElementById('plan-targets-info').innerHTML = `
     <div class="target-item"><span>Kalorie (${escapeHTML(targets.phase || 'Plan')})</span><strong>${targets.kcal} kcal</strong></div>
     <div class="target-item"><span>Białko</span><strong>${targets.b} g</strong></div>

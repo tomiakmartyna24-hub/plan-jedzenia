@@ -10,11 +10,11 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('pj_color_scheme') || 'light dark';
     } catch (e) {}
   </script>
-  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="theme-color" content="#0A0A0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Jadłospis" />
-  <title>Plan Jedzenia</title>
+  <title>Plan Jedzenia & Trening</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -24,7 +24,7 @@
   <!-- PIN GATE -->
   <div id="pin-screen" class="pin-screen" hidden>
     <div class="pin-card">
-      <div class="pin-badge" aria-hidden="true">🥗</div>
+      <div class="pin-monogram" aria-hidden="true">MT</div>
       <h1>Plan Jedzenia</h1>
       <p class="pin-subtitle">Wpisz 4-cyfrowy PIN, aby odblokować</p>
       <div class="pin-dots" id="pin-dots" aria-label="Wpisane cyfry PIN">
@@ -52,16 +52,21 @@
   <div id="app-shell" class="app-shell" hidden>
     <header class="top-header">
       <div class="header-row">
-        <div>
-          <h1 id="plan-title">Plan Jedzenia</h1>
-          <p id="plan-subtitle" class="header-sub">Ładowanie...</p>
+        <div class="header-brand">
+          <div class="avatar-circle" aria-hidden="true">MT</div>
+          <div>
+            <h1 id="plan-title">Plan Jedzenia</h1>
+            <p id="plan-subtitle" class="header-sub">Ładowanie...</p>
+          </div>
         </div>
         <div class="header-actions">
-          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Przełącz tryb jasny/ciemny" title="Tryb jasny/ciemny">
-            <span class="theme-icon-dark" aria-hidden="true">🌙</span>
-            <span class="theme-icon-light" aria-hidden="true">☀️</span>
+          <button type="button" id="theme-toggle-btn" class="circle-icon-btn" aria-label="Przełącz tryb jasny/ciemny" title="Tryb jasny/ciemny">
+            <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </button>
-          <button type="button" id="refresh-btn" class="icon-btn" aria-label="Odśwież plan" title="Odśwież plan">↻</button>
+          <button type="button" id="refresh-btn" class="circle-icon-btn" aria-label="Odśwież plan" title="Odśwież plan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
         </div>
       </div>
     </header>
@@ -69,90 +74,96 @@
     <main class="main-content">
       <!-- TAB 1: JADŁOSPIS -->
       <section id="tab-meals" class="tab-panel" aria-label="Jadłospis">
-        <div id="day-pills" class="day-pills" role="tablist" aria-label="Wybierz dzień lub bazę przepisów"></div>
-        <div id="day-summary" class="summary-card"></div>
-        <div id="meals-list" class="meals-list"></div>
+        <div id="day-pills" class="seg-pills" role="tablist" aria-label="Wybierz dzień lub bazę przepisów"></div>
+        <div id="day-summary" class="surface-card summary-card"></div>
+        <div id="meals-list" class="stack-list"></div>
       </section>
 
       <!-- TAB 2: ZAKUPY -->
       <section id="tab-shopping" class="tab-panel" aria-label="Lista zakupów" hidden>
-        <div id="trip-pills" class="trip-pills" role="tablist" aria-label="Tura zakupowa"></div>
+        <div id="trip-pills" class="seg-pills" role="tablist" aria-label="Tura zakupowa"></div>
 
-        <details id="fridge-box" class="fridge-card">
+        <details id="fridge-box" class="surface-card fridge-card">
           <summary>Masz już w lodówce (nie kupuj)</summary>
           <ul id="fridge-list" class="fridge-list"></ul>
         </details>
 
         <div class="shopping-toolbar">
-          <span id="shopping-progress" class="shopping-progress">0 / 0 kupione</span>
+          <span id="shopping-progress" class="muted-meta">0 / 0 kupione</span>
           <div class="toolbar-actions">
             <button type="button" id="toggle-hide-checked" class="chip-btn" aria-pressed="false">Ukryj kupione</button>
             <button type="button" id="reset-shopping-btn" class="chip-btn subtle">Resetuj</button>
           </div>
         </div>
 
-        <div id="shopping-groups" class="shopping-groups"></div>
+        <div id="shopping-groups" class="stack-list"></div>
 
-        <form id="custom-item-form" class="custom-item-form">
+        <form id="custom-item-form" class="inline-form">
           <label for="custom-item-input" class="sr-only">Dodaj własny produkt</label>
-          <input id="custom-item-input" type="text" placeholder="Dopisz produkt w sklepie (np. kawa)..." autocomplete="off" />
+          <input id="custom-item-input" type="text" placeholder="Dopisz produkt w sklepie..." autocomplete="off" />
           <button type="submit" class="primary-btn">Dodaj</button>
         </form>
       </section>
 
       <!-- TAB 3: TRENING -->
       <section id="tab-workout" class="tab-panel" aria-label="Dziennik treningowy" hidden>
-        <div id="workout-day-pills" class="day-pills" role="tablist" aria-label="Wybierz plan treningowy"></div>
+        <!-- THIS WEEK STRIP (inspired by screenshot) -->
+        <div id="week-strip-card" class="surface-card week-card"></div>
+
+        <div id="workout-day-pills" class="seg-pills" role="tablist" aria-label="Wybierz plan treningowy"></div>
 
         <div class="workout-top-bar">
-          <h2 id="workout-active-name">Trening A</h2>
-          <button type="button" id="rename-workout-btn" class="chip-btn subtle">Zmień nazwę</button>
+          <div>
+            <h2 id="workout-active-name">Leg day</h2>
+            <p id="workout-live-stats" class="muted-meta">0 kg · 0 serii</p>
+          </div>
+          <button type="button" id="rename-workout-btn" class="chip-btn subtle">Edytuj nazwę</button>
         </div>
 
-        <div id="workout-exercises" class="workout-exercises"></div>
+        <div id="workout-exercises" class="stack-list"></div>
 
-        <form id="add-exercise-form" class="custom-item-form">
+        <form id="add-exercise-form" class="inline-form">
           <label for="new-exercise-input" class="sr-only">Dodaj ćwiczenie</label>
-          <input id="new-exercise-input" type="text" placeholder="Dodaj ćwiczenie (np. Hip Thrust, Wyciskanie)..." autocomplete="off" />
+          <input id="new-exercise-input" type="text" placeholder="Dodaj ćwiczenie (np. Smith Machine RDL)..." autocomplete="off" />
           <button type="submit" class="primary-btn">+ Dodaj</button>
         </form>
 
         <div class="workout-save-bar">
-          <button type="button" id="save-workout-btn" class="primary-btn full-width">✓ Zapisz dzisiejszy trening</button>
+          <button type="button" id="save-workout-btn" class="primary-btn full-width">Zapisz dzisiejszy trening</button>
           <p id="workout-save-status" class="save-status" aria-live="polite"></p>
         </div>
 
-        <details id="workout-history-box" class="history-card">
-          <summary>Historia ostatnich treningów</summary>
-          <div id="workout-history-list" class="history-list"></div>
-        </details>
+        <div class="section-heading-row">
+          <h3>Historia treningów</h3>
+        </div>
+        <div id="workout-history-list" class="stack-list"></div>
       </section>
 
       <!-- TAB 4: TRACKER -->
       <section id="tab-tracker" class="tab-panel" aria-label="Tracker dzienny" hidden>
         <!-- KROKI: ZEGAREK + BIEŻNIA 163 CM -->
-        <div class="tracker-card">
-          <div class="tracker-head">
+        <div class="surface-card">
+          <div class="card-head">
             <div>
-              <h2>👟 Kroki dziś</h2>
-              <p class="tracker-sub">Zegarek + Bieżnia (kalibracja: <strong>163 cm</strong>)</p>
+              <h2>Kroki dziś</h2>
+              <p class="muted-meta">Zegarek + Bieżnia · kalibracja 163 cm</p>
             </div>
-            <div class="tracker-value" id="steps-total-value">0</div>
+            <div class="big-stat" id="steps-total-value">0</div>
           </div>
 
           <div class="steps-split-grid">
-            <div class="steps-input-box">
-              <label for="watch-steps-input">Zegarek (kroki)</label>
+            <div class="inset-box">
+              <label for="watch-steps-input">Zegarek</label>
               <input id="watch-steps-input" type="number" inputmode="numeric" min="0" step="100" placeholder="0" />
             </div>
-            <div class="steps-stat-box">
+            <div class="inset-box">
               <span>Bieżnia (wyliczone)</span>
-              <strong id="treadmill-steps-value">0</strong>
+              <strong id="treadmill-steps-value" class="stat-accent">0</strong>
             </div>
           </div>
 
           <div class="treadmill-calc">
-            <p class="treadmill-title">Dodaj odcinek na bieżni:</p>
+            <p class="sub-label">Dodaj odcinek na bieżni</p>
             <div class="treadmill-inputs">
               <label class="mini-field">
                 <span>Czas (min)</span>
@@ -179,73 +190,76 @@
         </div>
 
         <!-- WODA -->
-        <div class="tracker-card">
-          <div class="tracker-head">
+        <div class="surface-card">
+          <div class="card-head">
             <div>
-              <h2>💧 Woda dziś</h2>
-              <p class="tracker-sub">Cel dzienny: <strong id="water-goal-label">2,5 L</strong></p>
+              <h2>Woda dziś</h2>
+              <p class="muted-meta">Cel: <strong id="water-goal-label">2,5 L</strong></p>
             </div>
-            <div class="tracker-value" id="water-value">0,00 L</div>
+            <div class="big-stat stat-water" id="water-value">0,00 L</div>
           </div>
           <div class="progress-track">
             <div class="progress-fill water" id="water-bar"></div>
           </div>
           <div class="tracker-actions">
             <button type="button" class="action-pill" data-water="-250">−250 ml</button>
-            <button type="button" class="action-pill primary" data-water="250">+250 ml</button>
-            <button type="button" class="action-pill primary" data-water="500">+500 ml</button>
+            <button type="button" class="action-pill accent" data-water="250">+250 ml</button>
+            <button type="button" class="action-pill accent" data-water="500">+500 ml</button>
           </div>
         </div>
 
         <!-- CARDIO -->
-        <div class="tracker-card">
-          <div class="tracker-head">
+        <div class="surface-card">
+          <div class="card-head">
             <div>
-              <h2>🏃‍♀️ Cardio w tym tygodniu</h2>
-              <p class="tracker-sub">Cel tygodniowy: <strong id="cardio-goal-label">2–2,5 h (120–150 min)</strong></p>
+              <h2>Cardio w tygodniu</h2>
+              <p class="muted-meta">Cel: <strong id="cardio-goal-label">2–2,5 h</strong></p>
             </div>
-            <div class="tracker-value" id="cardio-value">0 min</div>
+            <div class="big-stat stat-accent" id="cardio-value">0 min</div>
           </div>
           <div class="progress-track">
             <div class="progress-fill cardio" id="cardio-bar"></div>
           </div>
           <div class="tracker-actions">
             <button type="button" class="action-pill" data-cardio="-15">−15 min</button>
-            <button type="button" class="action-pill primary" data-cardio="15">+15 min</button>
-            <button type="button" class="action-pill primary" data-cardio="30">+30 min</button>
-            <button type="button" class="action-pill primary" data-cardio="60">+60 min</button>
+            <button type="button" class="action-pill accent" data-cardio="15">+15 min</button>
+            <button type="button" class="action-pill accent" data-cardio="30">+30 min</button>
+            <button type="button" class="action-pill accent" data-cardio="60">+60 min</button>
           </div>
           <button type="button" id="reset-cardio-btn" class="text-btn">Wyzeruj tydzień cardio</button>
         </div>
 
-        <!-- INFO + LOCK -->
-        <div class="tracker-card info-card">
-          <h2>🎯 Twoje założenia (z CSV)</h2>
+        <!-- ZAŁOŻENIA -->
+        <div class="surface-card">
+          <h2>Założenia z arkusza</h2>
           <div id="plan-targets-info" class="targets-grid"></div>
-          <p id="plan-updated-at" class="updated-meta"></p>
+          <p id="plan-updated-at" class="muted-meta" style="margin-top:0.75rem"></p>
           <button type="button" id="lock-btn" class="text-btn">Zablokuj PIN-em</button>
         </div>
       </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Nawigacja główna">
-      <button type="button" class="nav-btn active" data-tab="meals" aria-current="page">
-        <span class="nav-icon" aria-hidden="true">🍽️</span>
-        <span>Jadłospis</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="shopping">
-        <span class="nav-icon" aria-hidden="true">🛒</span>
-        <span>Zakupy</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="workout">
-        <span class="nav-icon" aria-hidden="true">🏋️‍♀️</span>
-        <span>Trening</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="tracker">
-        <span class="nav-icon" aria-hidden="true">💧</span>
-        <span>Tracker</span>
-      </button>
-    </nav>
+    <!-- FLOATING LIQUID-GLASS BOTTOM NAV -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="Nawigacja główna">
+        <button type="button" class="nav-btn active" data-tab="meals" aria-current="page">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          <span>Jadłospis</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="shopping">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Zakupy</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="workout">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+          <span>Trening</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="tracker">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Tracker</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
   <script src="app.js"></script>
