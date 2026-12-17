@@ -1,0 +1,17 @@
+{
+  "name": "Plan Jedzenia — Jadłospis & Zakupy",
+  "short_name": "Jadłospis",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#2D6A4F",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

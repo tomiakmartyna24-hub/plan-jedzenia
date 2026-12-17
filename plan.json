@@ -1,0 +1,304 @@
+{
+  "version": "2026-12-19 (Sobota–Wtorek)",
+  "title": "Plan Jedzenia",
+  "subtitle": "Sobota – Wtorek · 1650 kcal MINICUT",
+  "targets": {
+    "phase": "MINICUT",
+    "kcal": 1650,
+    "b": 110,
+    "t": 80,
+    "w": 120,
+    "waterMl": 2500,
+    "cardioMinGoal": 150,
+    "cardioLabel": "2–2,5 h (120–150 min)"
+  },
+  "inFridge": [
+    "Skyr waniliowy 1 kg (zużywasz 480 g)",
+    "Twaróg light Delikate 250 g (zużywasz cały w weekend)"
+  ],
+  "shoppingTrips": [
+    { "id": "weekend", "label": "Zakupy jutro (Weekend + Pon rano)" },
+    { "id": "monday", "label": "Poniedziałek po siłowni" }
+  ],
+  "shoppingItems": [
+    { "id": "w-kurczak", "trip": "weekend", "category": "Mięso", "name": "Medaliony z fileta z kurczaka", "amount": "1 tacka (400 g)", "note": "Sobota, Niedziela i Poniedziałek do sałatki" },
+    { "id": "w-jajka", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jajka", "amount": "6 szt.", "note": "Zużyjesz 5 szt. (Sob + Ndz)" },
+    { "id": "w-mozz", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mozzarella light", "amount": "1 kulka (125 g)", "note": "Niedziela Mini Caprese" },
+    { "id": "w-jogurt", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jogurt naturalny 2%", "amount": "1 mały kubeczek (200 g)", "note": "Zaczynasz w Sobotę, reszta na Pon/Wt" },
+    { "id": "w-feta", "trip": "weekend", "category": "Nabiał i jajka", "name": "Ser typu feta / Favita", "amount": "1 mała kostka (150 g)", "note": "Potrzebna już w Pon rano do sałatki" },
+    { "id": "w-ser", "trip": "weekend", "category": "Nabiał i jajka", "name": "Ser żółty (np. Gouda)", "amount": "min. 25 g", "note": "Niedziela Carbonara" },
+    { "id": "w-mleko", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mleko 2%", "amount": "40 ml", "note": "Jeśli nie masz w domu" },
+    { "id": "w-maslo", "trip": "weekend", "category": "Nabiał i jajka", "name": "Masło", "amount": "10 g", "note": "Jeśli nie masz w domu" },
+    { "id": "w-awokado", "trip": "weekend", "category": "Warzywa", "name": "Awokado (duże, dojrzałe)", "amount": "1 szt.", "note": "Połówka w Sobotę, połówka w Niedzielę" },
+    { "id": "w-salata", "trip": "weekend", "category": "Warzywa", "name": "Miks sałat", "amount": "1 paczka (100–120 g)", "note": "Sobota + Poniedziałek do pracy" },
+    { "id": "w-pomidor", "trip": "weekend", "category": "Warzywa", "name": "Pomidory", "amount": "4–5 szt. (~550 g)", "note": "Na weekend i Pon (ew. 1 szt. dokupisz w Pon)" },
+    { "id": "w-ogorek", "trip": "weekend", "category": "Warzywa", "name": "Ogórek szklarniowy", "amount": "1 szt.", "note": "Starczy na Sob, Pon i Wt" },
+    { "id": "w-rzodkiewka", "trip": "weekend", "category": "Warzywa", "name": "Rzodkiewka", "amount": "1 pęczek", "note": "Starczy na Sob, Ndz i Wt" },
+    { "id": "w-papryka", "trip": "weekend", "category": "Warzywa", "name": "Papryka", "amount": "1 średnia szt.", "note": "Kawałek w Pon do sałatki, reszta do sosu" },
+    { "id": "w-ziola", "trip": "weekend", "category": "Warzywa", "name": "Szczypiorek i świeża bazylia", "amount": "opcjonalnie", "note": "Do twarożku i Mini Caprese" },
+    { "id": "w-nerkowce", "trip": "weekend", "category": "Suche i dodatki", "name": "Orzechy nerkowca", "amount": "min. 60 g", "note": "Potrzebne w Pon o 6:00 do pracy" },
+    { "id": "w-pestki", "trip": "weekend", "category": "Suche i dodatki", "name": "Pestki dyni", "amount": "min. 30 g", "note": "Poniedziałek rano do sałatki" },
+    { "id": "w-maslo-o", "trip": "weekend", "category": "Suche i dodatki", "name": "Masło orzechowe 100%", "amount": "min. 70 g", "note": "Od Soboty" },
+    { "id": "w-czekolada", "trip": "weekend", "category": "Suche i dodatki", "name": "Gorzka czekolada 70%", "amount": "min. 15 g", "note": "Sobota kolacja" },
+    { "id": "w-ryz", "trip": "weekend", "category": "Suche i dodatki", "name": "Ryż basmati", "amount": "min. 70 g", "note": "Sobota obiad" },
+    { "id": "w-spaghetti", "trip": "weekend", "category": "Suche i dodatki", "name": "Makaron spaghetti", "amount": "min. 90 g", "note": "Niedziela Carbonara" },
+    { "id": "w-chleb", "trip": "weekend", "category": "Suche i dodatki", "name": "Chleb żytni", "amount": "3 kromki (~110 g)", "note": "Sobota + Niedziela" },
+    { "id": "w-oliwa", "trip": "weekend", "category": "Suche i dodatki", "name": "Oliwa z oliwek, musztarda, przyprawy", "amount": "sprawdź szafkę", "note": "Curry, kurkuma, gałka muszkatołowa" },
+
+    { "id": "m-indyk", "trip": "monday", "category": "Mięso", "name": "Mięso mielone z indyka", "amount": "1 tacka (400 g)", "note": "Świeże prosto na sos na 3 porcje (Pon, Wt, Śr)" },
+    { "id": "m-passata", "trip": "monday", "category": "Suche i dodatki", "name": "Passata pomidorowa", "amount": "1 kartonik/butelka (500 g)", "note": "Cała do sosu z indykiem" },
+    { "id": "m-grani", "trip": "monday", "category": "Nabiał i jajka", "name": "Serek wiejski Grani / Piątnica", "amount": "1 kubeczek (200 g)", "note": "Na Wtorek do pracy (na słono)" },
+    { "id": "m-penne", "trip": "monday", "category": "Suche i dodatki", "name": "Makaron penne", "amount": "min. 175 g", "note": "Na Poniedziałek (90 g) i Wtorek (85 g)" },
+    { "id": "m-pomidor", "trip": "monday", "category": "Warzywa", "name": "Pomidor (opcjonalnie)", "amount": "1 szt.", "note": "Jeśli nie wzięłaś wszystkich w weekend" }
+  ],
+  "days": [
+    {
+      "id": "sobota",
+      "name": "Sobota",
+      "mode": "Weekend · 3 konkretne posiłki",
+      "totals": { "kcal": 1679, "b": 112, "t": 79, "w": 124 },
+      "meals": [
+        {
+          "id": "sob-1",
+          "title": "Jajecznica z awokado, chlebem i twarożkiem na słono",
+          "badges": [{ "label": "Śniadanie", "type": "" }],
+          "macros": { "kcal": 673, "b": 41.8, "t": 40.7, "w": 32.9 },
+          "ingredients": [
+            "2 jajka (110 g) + 10 g masła do smażenia",
+            "1/2 awokado (70 g) + 1 duża kromka chleba żytniego (45 g)",
+            "125 g (1/2 kostki) twarogu light Delikate z lodówki",
+            "10 g oliwy z oliwek + 50 g rzodkiewki + szczypiorek",
+            "100 g pomidora, sól, pieprz"
+          ],
+          "steps": [
+            "Twaróg Delikate rozgnieć widelcem z 10 g oliwy, pokrojoną rzodkiewką, szczypiorkiem, solą i pieprzem.",
+            "Usmaż jajecznicę z 2 jajek na 10 g masła.",
+            "Podaj z kromką chleba żytniego, połówką awokado i pomidorem."
+          ],
+          "tip": "Drugą połówkę awokado zostaw z pestką i skrop cytryną na niedzielę."
+        },
+        {
+          "id": "sob-2",
+          "title": "Kurczak curry ze złocistym ryżem",
+          "badges": [{ "label": "Obiad", "type": "postworkout" }],
+          "macros": { "kcal": 624, "b": 47.0, "t": 17.2, "w": 67.1 },
+          "ingredients": [
+            "160 g medalionów z kurczaka",
+            "70 g ryżu basmati (waga sucha)",
+            "80 g jogurtu naturalnego 2% + 10 g musztardy",
+            "12 g oliwy z oliwek + curry, kurkuma, sól, pieprz",
+            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+          ],
+          "steps": [
+            "Ugotuj ryż basmati z solą oraz szczyptą kurkumy i curry.",
+            "Medaliony pokrój w kostkę, dopraw curry, kurkumą, solą i pieprzem, usmaż na oliwie.",
+            "Zdejmij patelnię z ognia, odczekaj minutę i wymieszaj kurczaka z jogurtem naturalnym oraz musztardą.",
+            "Podaj z ryżem i świeżą surówką."
+          ]
+        },
+        {
+          "id": "sob-3",
+          "title": "Deser ze Skyru waniliowego z masłem orzechowym i czekoladą",
+          "badges": [{ "label": "Kolacja", "type": "" }],
+          "macros": { "kcal": 381, "b": 23.2, "t": 20.7, "w": 23.5 },
+          "ingredients": [
+            "150 g skyru waniliowego (z lodówki)",
+            "30 g masła orzechowego 100%",
+            "15 g gorzkiej czekolady 70% (2–3 kostki)"
+          ],
+          "steps": [
+            "Nałóż skyr do miseczki, polej masłem orzechowym i posyp posiekaną (lub rozpuszczoną) gorzką czekoladą."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "niedziela",
+      "name": "Niedziela",
+      "mode": "Weekend · 3 konkretne posiłki",
+      "totals": { "kcal": 1693, "b": 120, "t": 80, "w": 117 },
+      "meals": [
+        {
+          "id": "ndz-1",
+          "title": "Jajka na miękko z awokado, chlebem i twarożkiem na słono",
+          "badges": [{ "label": "Śniadanie", "type": "" }],
+          "macros": { "kcal": 663, "b": 42.9, "t": 34.8, "w": 42.0 },
+          "ingredients": [
+            "2 jajka na miękko (110 g)",
+            "Druga połówka awokado (70 g) + 2 kromki chleba żytniego (65 g)",
+            "125 g (druga połowa kostki) twarogu light Delikate",
+            "12 g oliwy z oliwek + 50 g rzodkiewki + szczypiorek",
+            "100 g pomidora, sól, pieprz"
+          ],
+          "steps": [
+            "Ugotuj jajka na miękko (ok. 5–6 min od wrzenia).",
+            "Wymieszaj resztę twarogu Delikate z oliwą, rzodkiewką, szczypiorkiem, solą i pieprzem.",
+            "Podaj z pieczywem, awokado i pomidorem."
+          ],
+          "tip": "Kończysz całe opakowanie twarogu Delikate i całe awokado — zero resztek!"
+        },
+        {
+          "id": "ndz-2",
+          "title": "Carbonara z kurczakiem",
+          "badges": [{ "label": "Obiad", "type": "postworkout" }],
+          "macros": { "kcal": 708, "b": 51.7, "t": 23.7, "w": 67.2 },
+          "ingredients": [
+            "120 g medalionów z kurczaka",
+            "90 g makaronu spaghetti (waga sucha)",
+            "1 jajko (55 g) + 25 g tartego sera żółtego (Gouda)",
+            "40 ml mleka 2% + 8 g oliwy z oliwek",
+            "Gałka muszkatołowa, sól, pieprz + kilka łyżek wody z makaronu"
+          ],
+          "steps": [
+            "Ugotuj makaron al dente, zostaw pół szklanki wody z gotowania.",
+            "Kurczaka pokrój drobno, dopraw solą, pieprzem i gałką, usmaż na oliwie.",
+            "W kubku roztrzep jajko z mlekiem, tartym serem, solą, pieprzem i gałką.",
+            "Wrzuć makaron na patelnię do kurczaka, zmniejsz ogień do minimum, wlej masę jajeczną i szybko mieszaj, dolewając po trochu wody z makaronu aż sos będzie kremowy."
+          ],
+          "tip": "Od razu usmaż pozostałe 120 g medalionów z tacki na jutrzejszą sałatkę do pracy!"
+        },
+        {
+          "id": "ndz-3",
+          "title": "Mini Caprese",
+          "badges": [{ "label": "Kolacja", "type": "" }],
+          "macros": { "kcal": 322, "b": 25.1, "t": 21.6, "w": 7.7 },
+          "ingredients": [
+            "1 kulka mozzarelli light (125 g)",
+            "150 g pomidorów",
+            "10 g oliwy z oliwek (1 łyżka)",
+            "Świeża bazylia, sól, świeżo mielony pieprz"
+          ],
+          "steps": [
+            "Pokrój mozzarellę i pomidory w plastry, ułóż na talerzu, skrop oliwą i posyp bazylią, solą oraz pieprzem."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poniedzialek",
+      "name": "Poniedziałek",
+      "mode": "Praca 6–12 · Trening · 4 posiłki",
+      "totals": { "kcal": 1638, "b": 114, "t": 77, "w": 121 },
+      "meals": [
+        {
+          "id": "pon-1",
+          "title": "Orzechy nerkowca",
+          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
+          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
+          "ingredients": ["30 g orzechów nerkowca"],
+          "steps": []
+        },
+        {
+          "id": "pon-2",
+          "title": "Sałatka z kurczakiem, fetą i pestkami dyni",
+          "badges": [
+            { "label": "Praca 10:00–11:30", "type": "" },
+            { "label": "Na zimno", "type": "cold" }
+          ],
+          "macros": { "kcal": 580, "b": 45.8, "t": 37.5, "w": 13.9 },
+          "ingredients": [
+            "120 g medalionów z kurczaka (usmażonych w niedzielę — koniec tacki 400 g!)",
+            "75 g fety / Favity (1/2 kostki)",
+            "15 g pestek dyni + 12 g oliwy z oliwek",
+            "60 g miksu sałat, 100 g pomidora, 80 g ogórka, 50 g papryki"
+          ],
+          "steps": [
+            "Spakuj do pudełka sałatę, pokrojone warzywa, kurczaka, fetę i pestki dyni.",
+            "Oliwę z przyprawami wlej bezpośrednio przed jedzeniem."
+          ]
+        },
+        {
+          "id": "pon-3",
+          "title": "Makaron penne z indykiem mielonym i pomidorami",
+          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
+          "macros": { "kcal": 652, "b": 43.4, "t": 16.1, "w": 80.9 },
+          "ingredients": [
+            "1/3 gotowego sosu z 400 g indyka mielonego (~135 g mięsa, 170 g passaty, 50 g papryki, 5 g oliwy)",
+            "90 g makaronu penne (waga sucha)",
+            "60 g jogurtu naturalnego 2%",
+            "Oregano, bazylia, słodka papryka, sól, pieprz"
+          ],
+          "steps": [
+            "SOS NA 3 PORCJE: na 15 g oliwy podsmaż całe 400 g indyka mielonego z przyprawami i 150 g pokrojonej papryki, zalej całą passatą (500 g) i duś 10 min.",
+            "Podziel sos na 3 równe porcje (1 na dziś, 2 na jutro, 3 do lodówki/zamrażarki na środę).",
+            "Ugotuj 90 g penne, wymieszaj z 1 porcją sosu i na wyłączonym palniku wmieszaj 60 g jogurtu naturalnego."
+          ],
+          "tip": "Gotujesz raz, a we wtorek i środę masz obiad gotowy w 5 minut!"
+        },
+        {
+          "id": "pon-4",
+          "title": "Skyr waniliowy z masłem orzechowym",
+          "badges": [{ "label": "Mini kolacja", "type": "" }],
+          "macros": { "kcal": 237, "b": 19.4, "t": 9.9, "w": 17.1 },
+          "ingredients": [
+            "150 g skyru waniliowego (z lodówki)",
+            "20 g masła orzechowego 100%"
+          ],
+          "steps": ["Wymieszaj skyr z masłem orzechowym (ew. szczypta cynamonu)."]
+        }
+      ]
+    },
+    {
+      "id": "wtorek",
+      "name": "Wtorek",
+      "mode": "Praca 6–12 · Trening · 4 posiłki",
+      "totals": { "kcal": 1644, "b": 110, "t": 80, "w": 121 },
+      "meals": [
+        {
+          "id": "wt-1",
+          "title": "Orzechy nerkowca",
+          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
+          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
+          "ingredients": ["30 g orzechów nerkowca"],
+          "steps": []
+        },
+        {
+          "id": "wt-2",
+          "title": "Serek wiejski Grani na słono z fetą i pestkami dyni",
+          "badges": [
+            { "label": "Praca 10:00–11:30", "type": "" },
+            { "label": "Na zimno", "type": "cold" }
+          ],
+          "macros": { "kcal": 592, "b": 40.4, "t": 41.7, "w": 15.4 },
+          "ingredients": [
+            "200 g (cały kubeczek) serka wiejskiego Grani / Piątnica",
+            "75 g fety / Favity (druga połówka kostki — koniec!)",
+            "15 g pestek dyni + 8 g oliwy z oliwek",
+            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
+          ],
+          "steps": [
+            "Pokrój warzywa i fetę w kostkę, wymieszaj z serkiem wiejskim, pestkami dyni i oliwą.",
+            "Dopraw świeżo mielonym pieprzem i szczypiorkiem."
+          ],
+          "tip": "Jeśli weźmiesz Piątnicę High Protein zamiast klasycznego Grani, dodaj +4 g oliwy."
+        },
+        {
+          "id": "wt-3",
+          "title": "Makaron penne z indykiem mielonym i pomidorami",
+          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
+          "macros": { "kcal": 634, "b": 42.8, "t": 16.1, "w": 77.3 },
+          "ingredients": [
+            "2. porcja gotowego sosu z indykiem z poniedziałku",
+            "85 g makaronu penne (waga sucha)",
+            "60 g jogurtu naturalnego 2% (kończysz kubeczek!)"
+          ],
+          "steps": [
+            "Ugotuj 85 g makaronu penne.",
+            "Podgrzej gotowy sos z poniedziałku, wymieszaj z makaronem i po zdjęciu z ognia dodaj 60 g jogurtu naturalnego."
+          ]
+        },
+        {
+          "id": "wt-4",
+          "title": "Skyr waniliowy z masłem orzechowym",
+          "badges": [{ "label": "Mini kolacja", "type": "" }],
+          "macros": { "kcal": 248, "b": 21.8, "t": 9.0, "w": 19.6 },
+          "ingredients": [
+            "180 g skyru waniliowego (z lodówki)",
+            "18 g masła orzechowego 100%"
+          ],
+          "steps": ["Wymieszaj skyr z masłem orzechowym."]
+        }
+      ]
+    }
+  ]
+}
