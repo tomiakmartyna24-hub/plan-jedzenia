@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-19-v4 (Plan treningowy + Sobota–Wtorek)",
+  "version": "2026-12-19-v5 (Piątek 2 opcje + Sobota–Wtorek)",
   "title": "Plan Jedzenia",
-  "subtitle": "Sobota – Wtorek · 1650 kcal MINICUT",
+  "subtitle": "Piątek – Wtorek · 1650 kcal MINICUT",
   "workouts": [
     {
       "id": "dol-1",
@@ -113,15 +113,17 @@
     "cardioLabel": "2–2,5 h (120–150 min)"
   },
   "inFridge": [
-    "Skyr waniliowy 1 kg (zużywasz 480 g)",
+    "Skyr waniliowy 1 kg (zużywasz 480–580 g)",
     "Twaróg light Delikate 250 g (zużywasz cały w weekend)"
   ],
   "shoppingTrips": [
-    { "id": "weekend", "label": "Zakupy jutro (Weekend + Pon rano)" },
+    { "id": "weekend", "label": "Zakupy jutro (Piątek + Weekend + Pon rano)" },
     { "id": "monday", "label": "Poniedziałek po siłowni" }
   ],
   "shoppingItems": [
-    { "id": "w-kurczak", "trip": "weekend", "category": "Mięso", "name": "Medaliony z fileta z kurczaka", "amount": "1 tacka (400 g)", "note": "Sobota, Niedziela i Poniedziałek do sałatki" },
+    { "id": "w-praca-pt", "trip": "weekend", "category": "Do pracy (Piątek)", "name": "Sałatka Cezar Fit & Easy (180 g) LUB Spaghetti Come a Casa (400 g)", "amount": "1 opakowanie", "note": "Wybierz co będzie w sklepie i przełącz zakładkę Pt · Cezar lub Pt · Spaghetti" },
+    { "id": "w-kurczak", "trip": "weekend", "category": "Mięso", "name": "Medaliony z fileta z kurczaka", "amount": "600 g (tacka 400 g + 200 g)", "note": "Piątek 200 g, Sobota 160 g, Niedziela 120 g, Poniedziałek 120 g (ew. 2×400 g i 200 g zamrozić)" },
+    { "id": "w-serek-pt", "trip": "weekend", "category": "Nabiał i jajka", "name": "Serek wiejski High Protein (Piątnica)", "amount": "1 kubeczek (200 g)", "note": "Piątek kolacja na słono (jeśli zwykły Grani, odejmij 4 g oliwy)" },
     { "id": "w-jajka", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jajka", "amount": "6 szt.", "note": "Zużyjesz 5 szt. (Sob + Ndz)" },
     { "id": "w-mozz", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mozzarella light", "amount": "1 kulka (125 g)", "note": "Niedziela Mini Caprese" },
     { "id": "w-jogurt", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jogurt naturalny 2%", "amount": "1 mały kubeczek (200 g)", "note": "Zaczynasz w Sobotę, reszta na Pon/Wt" },
@@ -130,20 +132,20 @@
     { "id": "w-mleko", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mleko 2%", "amount": "40 ml", "note": "Jeśli nie masz w domu" },
     { "id": "w-maslo", "trip": "weekend", "category": "Nabiał i jajka", "name": "Masło", "amount": "10 g", "note": "Jeśli nie masz w domu" },
     { "id": "w-awokado", "trip": "weekend", "category": "Warzywa", "name": "Awokado (duże, dojrzałe)", "amount": "1 szt.", "note": "Połówka w Sobotę, połówka w Niedzielę" },
-    { "id": "w-salata", "trip": "weekend", "category": "Warzywa", "name": "Miks sałat", "amount": "1 paczka (100–120 g)", "note": "Sobota + Poniedziałek do pracy" },
-    { "id": "w-pomidor", "trip": "weekend", "category": "Warzywa", "name": "Pomidory", "amount": "4–5 szt. (~550 g)", "note": "Na weekend i Pon (ew. 1 szt. dokupisz w Pon)" },
-    { "id": "w-ogorek", "trip": "weekend", "category": "Warzywa", "name": "Ogórek szklarniowy", "amount": "1 szt.", "note": "Starczy na Sob, Pon i Wt" },
-    { "id": "w-rzodkiewka", "trip": "weekend", "category": "Warzywa", "name": "Rzodkiewka", "amount": "1 pęczek", "note": "Starczy na Sob, Ndz i Wt" },
+    { "id": "w-salata", "trip": "weekend", "category": "Warzywa", "name": "Miks sałat", "amount": "1 duża paczka (150–170 g)", "note": "Piątek + Sobota + Poniedziałek do pracy" },
+    { "id": "w-pomidor", "trip": "weekend", "category": "Warzywa", "name": "Pomidory", "amount": "6–7 szt. (~750 g)", "note": "Na Piątek, weekend i Pon (ew. 1 szt. dokupisz w Pon)" },
+    { "id": "w-ogorek", "trip": "weekend", "category": "Warzywa", "name": "Ogórek szklarniowy", "amount": "2 szt.", "note": "Starczy na Piątek, Sob, Pon i Wt" },
+    { "id": "w-rzodkiewka", "trip": "weekend", "category": "Warzywa", "name": "Rzodkiewka", "amount": "1 duży pęczek (lub 2 małe)", "note": "Starczy na Piątek, Sob, Ndz i Wt" },
     { "id": "w-papryka", "trip": "weekend", "category": "Warzywa", "name": "Papryka", "amount": "1 średnia szt.", "note": "Kawałek w Pon do sałatki, reszta do sosu" },
-    { "id": "w-ziola", "trip": "weekend", "category": "Warzywa", "name": "Szczypiorek i świeża bazylia", "amount": "opcjonalnie", "note": "Do twarożku i Mini Caprese" },
-    { "id": "w-nerkowce", "trip": "weekend", "category": "Suche i dodatki", "name": "Orzechy nerkowca", "amount": "min. 60 g", "note": "Potrzebne w Pon o 6:00 do pracy" },
-    { "id": "w-pestki", "trip": "weekend", "category": "Suche i dodatki", "name": "Pestki dyni", "amount": "min. 30 g", "note": "Poniedziałek rano do sałatki" },
+    { "id": "w-ziola", "trip": "weekend", "category": "Warzywa", "name": "Szczypiorek i świeża bazylia", "amount": "opcjonalnie", "note": "Do twarożku, serka i Mini Caprese" },
+    { "id": "w-nerkowce", "trip": "weekend", "category": "Suche i dodatki", "name": "Orzechy nerkowca", "amount": "min. 90 g", "note": "Piątek (30 g) + Pon (30 g) + Wt (30 g) rano do pracy" },
+    { "id": "w-pestki", "trip": "weekend", "category": "Suche i dodatki", "name": "Pestki dyni", "amount": "min. 50 g", "note": "Piątek (20 g) + Pon (15 g) + Wt (15 g)" },
     { "id": "w-maslo-o", "trip": "weekend", "category": "Suche i dodatki", "name": "Masło orzechowe 100%", "amount": "min. 70 g", "note": "Od Soboty" },
     { "id": "w-czekolada", "trip": "weekend", "category": "Suche i dodatki", "name": "Gorzka czekolada 70%", "amount": "min. 15 g", "note": "Sobota kolacja" },
-    { "id": "w-ryz", "trip": "weekend", "category": "Suche i dodatki", "name": "Ryż basmati", "amount": "min. 70 g", "note": "Sobota obiad" },
+    { "id": "w-ryz", "trip": "weekend", "category": "Suche i dodatki", "name": "Ryż basmati", "amount": "min. 160 g", "note": "Piątek (40–90 g zależnie od opcji) + Sobota (70 g)" },
     { "id": "w-spaghetti", "trip": "weekend", "category": "Suche i dodatki", "name": "Makaron spaghetti", "amount": "min. 90 g", "note": "Niedziela Carbonara" },
     { "id": "w-chleb", "trip": "weekend", "category": "Suche i dodatki", "name": "Chleb żytni", "amount": "3 kromki (~110 g)", "note": "Sobota + Niedziela" },
-    { "id": "w-oliwa", "trip": "weekend", "category": "Suche i dodatki", "name": "Oliwa z oliwek, musztarda, przyprawy", "amount": "sprawdź szafkę", "note": "Curry, kurkuma, gałka muszkatołowa" },
+    { "id": "w-oliwa", "trip": "weekend", "category": "Suche i dodatki", "name": "Oliwa z oliwek, musztarda, przyprawy", "amount": "sprawdź szafkę", "note": "Curry, kurkuma, gałka muszkatołowa, zioła prowansalskie, czosnek" },
 
     { "id": "m-indyk", "trip": "monday", "category": "Mięso", "name": "Mięso mielone z indyka", "amount": "1 tacka (400 g)", "note": "Świeże prosto na sos na 3 porcje (Pon, Wt, Śr)" },
     { "id": "m-passata", "trip": "monday", "category": "Suche i dodatki", "name": "Passata pomidorowa", "amount": "1 kartonik/butelka (500 g)", "note": "Cała do sosu z indykiem" },
@@ -152,6 +154,138 @@
     { "id": "m-pomidor", "trip": "monday", "category": "Warzywa", "name": "Pomidor (opcjonalnie)", "amount": "1 szt.", "note": "Jeśli nie wzięłaś wszystkich w weekend" }
   ],
   "days": [
+    {
+      "id": "piatek-cezar",
+      "name": "Pt · Cezar",
+      "mode": "Piątek (Opcja A) · Sałatka Cezar w pracy · 4 posiłki",
+      "totals": { "kcal": 1647, "b": 113, "t": 80, "w": 123 },
+      "meals": [
+        {
+          "id": "pta-1",
+          "title": "Orzechy nerkowca",
+          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
+          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
+          "ingredients": ["30 g orzechów nerkowca"],
+          "steps": []
+        },
+        {
+          "id": "pta-2",
+          "title": "Sałatka Cezar Fit & Easy (gotowa ze sklepu)",
+          "badges": [
+            { "label": "Praca 10:00–11:30", "type": "" },
+            { "label": "Na zimno", "type": "cold" }
+          ],
+          "macros": { "kcal": 215, "b": 11.7, "t": 13.1, "w": 11.2 },
+          "ingredients": [
+            "1 opakowanie Sałatki Cezar Fit & Easy (180 g) — cały zestaw z sosem, grzankami i serem"
+          ],
+          "steps": [
+            "Wymieszaj wszystkie składniki z opakowania przed jedzeniem."
+          ],
+          "tip": "Opcja lekka w pracy (tylko 215 kcal), więc po powrocie jesz większy obiad z ryżem i dodatkowo 100 g skyru waniliowego na kolację."
+        },
+        {
+          "id": "pta-3",
+          "title": "Kurczak ziołowo-czosnkowy z ryżem basmati i surówką",
+          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
+          "macros": { "kcal": 695, "b": 52.4, "t": 19.7, "w": 77.8 },
+          "ingredients": [
+            "200 g medalionów z fileta z kurczaka",
+            "90 g ryżu basmati (waga sucha)",
+            "16 g oliwy z oliwek (ok. 1,5 łyżki)",
+            "Zioła prowansalskie, czosnek granulowany, słodka papryka, sól, pieprz",
+            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+          ],
+          "steps": [
+            "Ugotuj 90 g ryżu basmati w osolonej wodzie.",
+            "Medaliony pokrój w paski, dopraw ziołami, czosnkiem, papryką, solą i pieprzem, a następnie usmaż na 16 g oliwy.",
+            "Podaj z ryżem i świeżą surówką."
+          ]
+        },
+        {
+          "id": "pta-4",
+          "title": "Serek wiejski High Protein na słono + Skyr waniliowy",
+          "badges": [{ "label": "Kolacja + mini deser", "type": "" }],
+          "macros": { "kcal": 567, "b": 43.5, "t": 33.5, "w": 25.0 },
+          "ingredients": [
+            "200 g (cały kubeczek) serka wiejskiego High Protein Piątnica",
+            "20 g pestek dyni + 18 g oliwy z oliwek",
+            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz",
+            "Na deser: 100 g skyru waniliowego (z lodówki)"
+          ],
+          "steps": [
+            "Pokrój warzywa i wymieszaj z serkiem wiejskim, pestkami dyni, oliwą, szczypiorkiem i pieprzem.",
+            "Po kolacji zjedz 100 g skyru waniliowego z lodówki — idealnie domyka białko i węglowodany."
+          ],
+          "tip": "Jeśli kupisz klasyczny Grani zamiast Piątnicy High Protein, użyj 14 g oliwy zamiast 18 g."
+        }
+      ]
+    },
+    {
+      "id": "piatek-spaghetti",
+      "name": "Pt · Spaghetti",
+      "mode": "Piątek (Opcja B) · Spaghetti Come a Casa w pracy · 4 posiłki",
+      "totals": { "kcal": 1653, "b": 112, "t": 81, "w": 122 },
+      "meals": [
+        {
+          "id": "ptb-1",
+          "title": "Orzechy nerkowca",
+          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
+          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
+          "ingredients": ["30 g orzechów nerkowca"],
+          "steps": []
+        },
+        {
+          "id": "ptb-2",
+          "title": "Spaghetti Bolognese Come a Casa (gotowe ze sklepu)",
+          "badges": [
+            { "label": "Praca 10:00–11:30", "type": "" },
+            { "label": "Na ciepło", "type": "postworkout" }
+          ],
+          "macros": { "kcal": 549, "b": 24.0, "t": 23.0, "w": 60.0 },
+          "ingredients": [
+            "1 opakowanie Spaghetti Bolognese Come a Casa (400 g)"
+          ],
+          "steps": [
+            "Podgrzej w mikrofalówce zgodnie z instrukcją na opakowaniu."
+          ],
+          "tip": "Spaghetti ma aż 60 g węglowodanów i 23 g tłuszczu, więc po powrocie dajemy mniejszą porcję ryżu (40 g), trochę mniej oliwy i pomijamy wieczorny skyr — makro zgadza się co do grama!"
+        },
+        {
+          "id": "ptb-3",
+          "title": "Kurczak ziołowo-czosnkowy z ryżem basmati (mniejsza porcja)",
+          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
+          "macros": { "kcal": 502, "b": 48.4, "t": 17.3, "w": 38.8 },
+          "ingredients": [
+            "200 g medalionów z fileta z kurczaka",
+            "40 g ryżu basmati (waga sucha)",
+            "14 g oliwy z oliwek",
+            "Zioła prowansalskie, czosnek granulowany, słodka papryka, sól, pieprz",
+            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+          ],
+          "steps": [
+            "Ugotuj 40 g ryżu basmati w osolonej wodzie.",
+            "Medaliony pokrój w paski, dopraw ziołami, czosnkiem, papryką, solą i pieprzem, a następnie usmaż na 14 g oliwy.",
+            "Podaj z ryżem i świeżą surówką."
+          ]
+        },
+        {
+          "id": "ptb-4",
+          "title": "Serek wiejski High Protein na słono z warzywami i pestkami",
+          "badges": [{ "label": "Kolacja", "type": "" }],
+          "macros": { "kcal": 432, "b": 33.9, "t": 27.5, "w": 14.5 },
+          "ingredients": [
+            "200 g (cały kubeczek) serka wiejskiego High Protein Piątnica",
+            "20 g pestek dyni + 12 g oliwy z oliwek",
+            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
+          ],
+          "steps": [
+            "Pokrój warzywa i wymieszaj z serkiem wiejskim, pestkami dyni, oliwą, szczypiorkiem i pieprzem."
+          ],
+          "tip": "Bez skyru na deser — cały dzienny limit kcal i węgli jest już idealnie domknięty. Jeśli kupisz klasyczny Grani zamiast High Protein, użyj 8 g oliwy zamiast 12 g."
+        }
+      ]
+    },
     {
       "id": "sobota",
       "name": "Sobota",
