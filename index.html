@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('pj_color_scheme') || 'light dark';
+    } catch (e) {}
+  </script>
   <meta name="theme-color" content="#2D6A4F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -50,14 +56,20 @@
           <h1 id="plan-title">Plan Jedzenia</h1>
           <p id="plan-subtitle" class="header-sub">Ładowanie...</p>
         </div>
-        <button type="button" id="refresh-btn" class="icon-btn" aria-label="Odśwież plan" title="Odśwież plan">↻</button>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Przełącz tryb jasny/ciemny" title="Tryb jasny/ciemny">
+            <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+            <span class="theme-icon-light" aria-hidden="true">☀️</span>
+          </button>
+          <button type="button" id="refresh-btn" class="icon-btn" aria-label="Odśwież plan" title="Odśwież plan">↻</button>
+        </div>
       </div>
     </header>
 
     <main class="main-content">
       <!-- TAB 1: JADŁOSPIS -->
       <section id="tab-meals" class="tab-panel" aria-label="Jadłospis">
-        <div id="day-pills" class="day-pills" role="tablist" aria-label="Wybierz dzień"></div>
+        <div id="day-pills" class="day-pills" role="tablist" aria-label="Wybierz dzień lub bazę przepisów"></div>
         <div id="day-summary" class="summary-card"></div>
         <div id="meals-list" class="meals-list"></div>
       </section>
@@ -88,8 +100,85 @@
         </form>
       </section>
 
-      <!-- TAB 3: TRACKER -->
+      <!-- TAB 3: TRENING -->
+      <section id="tab-workout" class="tab-panel" aria-label="Dziennik treningowy" hidden>
+        <div id="workout-day-pills" class="day-pills" role="tablist" aria-label="Wybierz plan treningowy"></div>
+
+        <div class="workout-top-bar">
+          <h2 id="workout-active-name">Trening A</h2>
+          <button type="button" id="rename-workout-btn" class="chip-btn subtle">Zmień nazwę</button>
+        </div>
+
+        <div id="workout-exercises" class="workout-exercises"></div>
+
+        <form id="add-exercise-form" class="custom-item-form">
+          <label for="new-exercise-input" class="sr-only">Dodaj ćwiczenie</label>
+          <input id="new-exercise-input" type="text" placeholder="Dodaj ćwiczenie (np. Hip Thrust, Wyciskanie)..." autocomplete="off" />
+          <button type="submit" class="primary-btn">+ Dodaj</button>
+        </form>
+
+        <div class="workout-save-bar">
+          <button type="button" id="save-workout-btn" class="primary-btn full-width">✓ Zapisz dzisiejszy trening</button>
+          <p id="workout-save-status" class="save-status" aria-live="polite"></p>
+        </div>
+
+        <details id="workout-history-box" class="history-card">
+          <summary>Historia ostatnich treningów</summary>
+          <div id="workout-history-list" class="history-list"></div>
+        </details>
+      </section>
+
+      <!-- TAB 4: TRACKER -->
       <section id="tab-tracker" class="tab-panel" aria-label="Tracker dzienny" hidden>
+        <!-- KROKI: ZEGAREK + BIEŻNIA 163 CM -->
+        <div class="tracker-card">
+          <div class="tracker-head">
+            <div>
+              <h2>👟 Kroki dziś</h2>
+              <p class="tracker-sub">Zegarek + Bieżnia (kalibracja: <strong>163 cm</strong>)</p>
+            </div>
+            <div class="tracker-value" id="steps-total-value">0</div>
+          </div>
+
+          <div class="steps-split-grid">
+            <div class="steps-input-box">
+              <label for="watch-steps-input">Zegarek (kroki)</label>
+              <input id="watch-steps-input" type="number" inputmode="numeric" min="0" step="100" placeholder="0" />
+            </div>
+            <div class="steps-stat-box">
+              <span>Bieżnia (wyliczone)</span>
+              <strong id="treadmill-steps-value">0</strong>
+            </div>
+          </div>
+
+          <div class="treadmill-calc">
+            <p class="treadmill-title">Dodaj odcinek na bieżni:</p>
+            <div class="treadmill-inputs">
+              <label class="mini-field">
+                <span>Czas (min)</span>
+                <input id="tm-minutes" type="number" inputmode="numeric" min="1" max="300" value="60" />
+              </label>
+              <label class="mini-field">
+                <span>Prędkość (km/h)</span>
+                <input id="tm-speed" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="2.5" />
+              </label>
+              <button type="button" id="tm-add-btn" class="primary-btn">+ Dodaj</button>
+            </div>
+            <div class="speed-presets" aria-label="Szybkie prędkości">
+              <button type="button" class="chip-btn" data-speed="2.5">2,5 km/h</button>
+              <button type="button" class="chip-btn" data-speed="3.0">3,0 km/h</button>
+              <button type="button" class="chip-btn" data-speed="3.5">3,5 km/h</button>
+              <button type="button" class="chip-btn" data-speed="4.0">4,0 km/h</button>
+            </div>
+            <label class="sync-cardio-check">
+              <input type="checkbox" id="tm-sync-cardio" checked />
+              <span>Dolicz czas z bieżni od razu do cardio tygodnia</span>
+            </label>
+            <div id="treadmill-segments" class="treadmill-segments"></div>
+          </div>
+        </div>
+
+        <!-- WODA -->
         <div class="tracker-card">
           <div class="tracker-head">
             <div>
@@ -108,6 +197,7 @@
           </div>
         </div>
 
+        <!-- CARDIO -->
         <div class="tracker-card">
           <div class="tracker-head">
             <div>
@@ -123,11 +213,12 @@
             <button type="button" class="action-pill" data-cardio="-15">−15 min</button>
             <button type="button" class="action-pill primary" data-cardio="15">+15 min</button>
             <button type="button" class="action-pill primary" data-cardio="30">+30 min</button>
-            <button type="button" class="action-pill primary" data-cardio="45">+45 min</button>
+            <button type="button" class="action-pill primary" data-cardio="60">+60 min</button>
           </div>
           <button type="button" id="reset-cardio-btn" class="text-btn">Wyzeruj tydzień cardio</button>
         </div>
 
+        <!-- INFO + LOCK -->
         <div class="tracker-card info-card">
           <h2>🎯 Twoje założenia (z CSV)</h2>
           <div id="plan-targets-info" class="targets-grid"></div>
@@ -145,6 +236,10 @@
       <button type="button" class="nav-btn" data-tab="shopping">
         <span class="nav-icon" aria-hidden="true">🛒</span>
         <span>Zakupy</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="workout">
+        <span class="nav-icon" aria-hidden="true">🏋️‍♀️</span>
+        <span>Trening</span>
       </button>
       <button type="button" class="nav-btn" data-tab="tracker">
         <span class="nav-icon" aria-hidden="true">💧</span>

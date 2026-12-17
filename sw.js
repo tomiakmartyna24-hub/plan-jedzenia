@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plan-jedzenia-v1';
+const CACHE_NAME = 'plan-jedzenia-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,8 +23,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first so weekly updates appear immediately when online,
-// with seamless offline fallback in the grocery store.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(

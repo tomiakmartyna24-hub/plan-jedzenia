@@ -1,7 +1,65 @@
 {
-  "version": "2026-12-19 (Sobota–Wtorek)",
+  "version": "2026-12-19-v2 (Sobota–Wtorek)",
   "title": "Plan Jedzenia",
   "subtitle": "Sobota – Wtorek · 1650 kcal MINICUT",
+  "favoriteRecipes": [
+    {
+      "id": "fav-curry",
+      "title": "Kurczak curry ze złocistym ryżem",
+      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 31", "type": "fav" }],
+      "macros": { "kcal": 624, "b": 47, "t": 17, "w": 67 },
+      "ingredients": ["160 g medalionów z kurczaka", "70 g ryżu basmati (suchy)", "80 g jogurtu naturalnego 2%", "10 g musztardy, 12 g oliwy, curry, kurkuma", "Surówka: sałata, pomidor, ogórek, ocet"],
+      "steps": ["Ugotuj ryż z kurkumą i curry.", "Usmaż przyprawionego kurczaka na oliwie, zdejmij z ognia i wymieszaj z jogurtem i musztardą."]
+    },
+    {
+      "id": "fav-carbonara",
+      "title": "Carbonara z kurczakiem",
+      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 29", "type": "fav" }],
+      "macros": { "kcal": 708, "b": 52, "t": 24, "w": 67 },
+      "ingredients": ["120 g medalionów z kurczaka", "90 g makaronu spaghetti (suchy)", "1 jajko + 25 g sera żółtego + 40 ml mleka 2%", "8 g oliwy, gałka muszkatołowa, woda z makaronu"],
+      "steps": ["Ugotuj makaron al dente, zachowaj trochę wody.", "Podsmaż kurczaka z gałką, dorzuć makaron, zmniejsz ogień i szybko wymieszaj z roztrzepanym jajkiem, mlekiem, serem i wodą z makaronu."]
+    },
+    {
+      "id": "fav-penne",
+      "title": "Makaron penne z indykiem mielonym i pomidorami",
+      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 36", "type": "fav" }],
+      "macros": { "kcal": 652, "b": 43, "t": 16, "w": 81 },
+      "ingredients": ["135 g mięsa mielonego z indyka (1/3 tacki 400 g)", "90 g makaronu penne (suchy)", "170 g passaty pomidorowej + 50 g papryki", "60 g jogurtu naturalnego 2% + 5 g oliwy, bazylia, oregano"],
+      "steps": ["Podsmaż indyka z papryką i przyprawami, zalej passatą i duś 10 min.", "Wymieszaj z makaronem, a na wyłączonym palniku dodaj jogurt naturalny."]
+    },
+    {
+      "id": "fav-salatka",
+      "title": "Sałatka z kurczakiem, fetą i pestkami dyni",
+      "badges": [{ "label": "Do pracy na zimno", "type": "cold" }],
+      "macros": { "kcal": 580, "b": 46, "t": 38, "w": 14 },
+      "ingredients": ["120 g usmażonych medalionów z kurczaka", "75 g fety / Favity + 15 g pestek dyni + 12 g oliwy", "60 g miksu sałat, 100 g pomidora, 80 g ogórka, 50 g papryki"],
+      "steps": ["Pokrój warzywa i fetę, dorzuć kurczaka i pestki, polej oliwą tuż przed jedzeniem."]
+    },
+    {
+      "id": "fav-grani",
+      "title": "Serek wiejski Grani na słono z fetą i pestkami",
+      "badges": [{ "label": "Do pracy na zimno", "type": "cold" }],
+      "macros": { "kcal": 592, "b": 40, "t": 42, "w": 15 },
+      "ingredients": ["200 g serka wiejskiego Grani / Piątnica", "75 g fety + 15 g pestek dyni + 8 g oliwy", "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, pieprz"],
+      "steps": ["Wymieszaj serek z pokrojonymi warzywami, fetą, pestkami i oliwą."]
+    },
+    {
+      "id": "fav-jajka",
+      "title": "Jajecznica lub jajka na miękko z awokado i chlebem",
+      "badges": [{ "label": "Śniadanie / Kolacja", "type": "" }],
+      "macros": { "kcal": 430, "b": 19, "t": 27, "w": 27 },
+      "ingredients": ["2 jajka (110 g) + ew. 5–10 g masła", "1/2 awokado (70 g) + 1–2 kromki chleba żytniego (45–65 g)", "100 g pomidora, sól, pieprz"],
+      "steps": ["Zrób jajecznicę lub jajka na miękko, podaj z awokado, pieczywem i pomidorem."]
+    },
+    {
+      "id": "fav-caprese",
+      "title": "Mini Caprese",
+      "badges": [{ "label": "Mini kolacja", "type": "" }],
+      "macros": { "kcal": 322, "b": 25, "t": 22, "w": 8 },
+      "ingredients": ["1 kulka mozzarelli light (125 g)", "150 g pomidorów + 10 g oliwy + świeża bazylia"],
+      "steps": ["Pokrój w plastry, skrop oliwą, dopraw solą, pieprzem i bazylią."]
+    }
+  ],
   "targets": {
     "phase": "MINICUT",
     "kcal": 1650,

@@ -1,12 +1,17 @@
 :root {
+  color-scheme: light dark;
   --bg: #FAF8F5;
   --surface: #FFFFFF;
   --surface-soft: #F3EFE8;
+  --header-bg: rgba(250, 248, 245, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --eaten-bg: #F4FAF7;
   --text: #1F2924;
   --text-muted: #5C6B63;
   --border: #E5DFD5;
   --primary: #2D6A4F;
   --primary-soft: #E6F2EC;
+  --primary-border: #C8E2D4;
   --primary-dark: #1E4B37;
   --accent: #D96B43;
   --accent-soft: #FCEEE8;
@@ -19,10 +24,77 @@
   --target-size: 36px;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg: #111614;
+    --surface: #1A211E;
+    --surface-soft: #232C28;
+    --header-bg: rgba(17, 22, 20, 0.9);
+    --nav-bg: rgba(26, 33, 30, 0.96);
+    --eaten-bg: #16261F;
+    --text: #EDF2EE;
+    --text-muted: #9AA9A1;
+    --border: #2C3832;
+    --primary: #52B788;
+    --primary-soft: #1B3328;
+    --primary-border: #2B4F3E;
+    --primary-dark: #B7E4C7;
+    --accent: #F08A64;
+    --accent-soft: #35211A;
+    --water: #56B4E9;
+    --water-soft: #172B36;
+    --danger: #F27474;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg: #111614;
+  --surface: #1A211E;
+  --surface-soft: #232C28;
+  --header-bg: rgba(17, 22, 20, 0.9);
+  --nav-bg: rgba(26, 33, 30, 0.96);
+  --eaten-bg: #16261F;
+  --text: #EDF2EE;
+  --text-muted: #9AA9A1;
+  --border: #2C3832;
+  --primary: #52B788;
+  --primary-soft: #1B3328;
+  --primary-border: #2B4F3E;
+  --primary-dark: #B7E4C7;
+  --accent: #F08A64;
+  --accent-soft: #35211A;
+  --water: #56B4E9;
+  --water-soft: #172B36;
+  --danger: #F27474;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Theme toggle icon visibility */
+.theme-icon-light { display: none; }
+.theme-icon-dark { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark { display: none; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light { display: inline; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: inline; }
+
 @media (pointer: coarse) {
   :root {
     --target-size: 44px;
   }
+}
+
+/* CRITICAL: Always honor [hidden] even on flex/grid containers */
+[hidden] {
+  display: none !important;
 }
 
 *, *::before, *::after {
@@ -177,7 +249,7 @@ button, input {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 248, 245, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
@@ -189,6 +261,12 @@ button, input {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .top-header h1 {
@@ -208,7 +286,7 @@ button, input {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -250,6 +328,11 @@ button, input {
   background: var(--primary);
   border-color: var(--primary);
   color: #FFFFFF;
+}
+
+.pill-btn.add-pill {
+  border-style: dashed;
+  color: var(--primary);
 }
 
 /* SUMMARY CARD */
@@ -341,7 +424,7 @@ button, input {
 .meal-card.eaten {
   opacity: 0.72;
   border-color: var(--primary);
-  background: #F6FAF8;
+  background: var(--eaten-bg);
 }
 
 .meal-header {
@@ -399,6 +482,11 @@ button, input {
   color: var(--water);
 }
 
+.badge.fav {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
 .meal-title {
   font-size: 1.02rem;
   font-weight: 700;
@@ -426,7 +514,7 @@ button, input {
   margin-bottom: 0.25rem;
 }
 
-/* ACCORDION DETAILS (Modern Web Guidance pattern) */
+/* ACCORDION DETAILS */
 details {
   margin-top: 0.75rem;
   border-top: 1px solid var(--border);
@@ -487,12 +575,18 @@ details[open] > summary::before {
 }
 
 /* SHOPPING */
-.fridge-card {
+.fridge-card, .history-card {
   background: var(--primary-soft);
-  border: 1px solid #C8E2D4;
+  border: 1px solid var(--primary-border);
   border-radius: var(--radius-sm);
   padding: 0.25rem 0.85rem;
   margin: 0 0 0.85rem;
+}
+
+.history-card {
+  background: var(--surface);
+  border-color: var(--border);
+  margin-top: 1rem;
 }
 
 .fridge-card summary {
@@ -629,7 +723,7 @@ details[open] > summary::before {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   cursor: pointer;
 }
 
@@ -650,16 +744,165 @@ details[open] > summary::before {
 }
 
 .primary-btn {
-  padding: 0.6rem 1.1rem;
+  padding: 0.6rem 1.05rem;
   border-radius: 12px;
   border: none;
   background: var(--primary);
   color: #FFFFFF;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-/* TRACKER */
+.primary-btn.full-width {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.96rem;
+}
+
+/* WORKOUT TAB */
+.workout-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.workout-top-bar h2 {
+  font-size: 1.1rem;
+}
+
+.workout-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  box-shadow: var(--shadow);
+}
+
+.exercise-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.exercise-head h3 {
+  font-size: 1rem;
+}
+
+.last-result {
+  font-size: 0.78rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.sets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.set-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.set-input {
+  width: 100%;
+  min-inline-size: 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.set-row.done .set-input {
+  border-color: var(--primary);
+  background: var(--eaten-bg);
+}
+
+.set-done-btn {
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.set-row.done .set-done-btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.exercise-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.65rem;
+}
+
+.workout-save-bar {
+  margin-top: 1rem;
+}
+
+.save-status {
+  margin: 0.45rem 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--primary);
+  font-weight: 600;
+  min-block-size: 1.2rem;
+}
+
+.history-list {
+  padding-bottom: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.history-entry {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.84rem;
+}
+
+.history-entry strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* TRACKER & TREADMILL */
 .tracker-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -693,6 +936,121 @@ details[open] > summary::before {
   color: var(--primary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.steps-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.steps-input-box, .steps-stat-box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+}
+
+.steps-input-box label, .steps-stat-box span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.steps-input-box input {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps-stat-box strong {
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.treadmill-calc {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.treadmill-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.treadmill-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.mini-field span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.mini-field input {
+  width: 100%;
+  min-inline-size: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.sync-cardio-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sync-cardio-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.treadmill-segments {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.tm-seg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
@@ -739,7 +1097,7 @@ details[open] > summary::before {
 
 .action-pill.primary {
   background: var(--primary-soft);
-  border-color: #C8E2D4;
+  border-color: var(--primary-border);
   color: var(--primary-dark);
 }
 
@@ -784,7 +1142,7 @@ details[open] > summary::before {
   color: var(--text-muted);
 }
 
-/* BOTTOM NAV */
+/* BOTTOM NAV (4 tabs) */
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -792,12 +1150,12 @@ details[open] > summary::before {
   bottom: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: rgba(255, 255, 255, 0.96);
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
-  padding: 0.35rem max(0.75rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  padding: 0.35rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
 }
 
 .nav-btn {
@@ -809,15 +1167,15 @@ details[open] > summary::before {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 0.3rem;
+  padding: 0.3rem 0.2rem;
   border-radius: 12px;
 }
 
 .nav-icon {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1;
 }
 
