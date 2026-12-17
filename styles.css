@@ -497,6 +497,10 @@ details[open] > summary::before { rotate: 0deg; }
 }
 .exercise-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem; }
 .exercise-head h3 { font-size: 0.98rem; font-weight: 700; }
+.ex-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.badge.video-link { text-decoration: none; background: var(--water-soft); color: var(--water); }
+.ex-params { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
+.ex-note { font-size: 0.76rem; color: var(--text); background: var(--surface-2); padding: 0.35rem 0.6rem; border-radius: 8px; margin-bottom: 0.5rem; }
 .last-result { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.65rem; font-variant-numeric: tabular-nums; }
 
 .sets-list { display: flex; flex-direction: column; gap: 0.5rem; }

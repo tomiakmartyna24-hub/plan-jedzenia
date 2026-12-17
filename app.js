@@ -12,7 +12,7 @@ const STORAGE_KEYS = {
   cardio: 'pj_cardio_v1',
   watchSteps: 'pj_watch_steps_v1',
   treadmill: 'pj_treadmill_v1',
-  workouts: 'pj_workouts_v2',
+  workouts: 'pj_workouts_v3',
   workoutHistory: 'pj_workout_history_v1',
   planVersion: 'pj_plan_version_v1'
 };
@@ -499,11 +499,26 @@ document.getElementById('custom-item-form').addEventListener('submit', (e) => {
 });
 
 /* ---------- TAB 3: WORKOUT LOG + PROGRESSION + PR ---------- */
+function buildWorkoutsFromPlan() {
+  if (planData && Array.isArray(planData.workouts) && planData.workouts.length > 0) {
+    return planData.workouts.map((w) => ({
+      id: w.id,
+      name: w.name,
+      exercises: w.exercises.map((ex) => ({
+        ...ex,
+        sets: Array.from({ length: ex.setsCount || 3 }, () => ({ kg: '', reps: '', done: false }))
+      }))
+    }));
+  }
+  return structuredClone(DEFAULT_WORKOUTS);
+}
+
 function getWorkouts() {
   const saved = loadJSON(STORAGE_KEYS.workouts, null);
   if (saved && Array.isArray(saved) && saved.length > 0) return saved;
-  saveJSON(STORAGE_KEYS.workouts, DEFAULT_WORKOUTS);
-  return structuredClone(DEFAULT_WORKOUTS);
+  const initial = buildWorkoutsFromPlan();
+  saveJSON(STORAGE_KEYS.workouts, initial);
+  return initial;
 }
 
 function estimate1RM(kg, reps) {
@@ -689,12 +704,28 @@ function renderWorkoutTab() {
 
         if (exHasPR) livePRs += 1;
 
+        const metaBits = [];
+        if (ex.warmup && ex.warmup !== '0') metaBits.push(`Rozgrz: ${ex.warmup}`);
+        if (ex.targetReps) metaBits.push(`Cel: ${ex.targetReps} powt.`);
+        if (ex.rir) metaBits.push(`RIR ${ex.rir}`);
+        if (ex.tempo && ex.tempo !== 'X') metaBits.push(`Tempo ${ex.tempo}`);
+        if (ex.rest) metaBits.push(`Przerwa ${ex.rest}`);
+        if (ex.progression) metaBits.push(`Progres: ${ex.progression}`);
+
         return `
           <article class="exercise-card">
             <div class="exercise-head">
-              <h3>${escapeHTML(ex.name)}</h3>
+              <div style="min-inline-size:0;flex:1">
+                <h3>${escapeHTML(ex.name)}</h3>
+                <div class="ex-badges">
+                  ${ex.toFailure ? `<span class="badge postworkout">Ostatnia seria do upadku</span>` : ''}
+                  ${ex.video ? `<a class="badge video-link" href="${escapeHTML(ex.video)}" target="_blank" rel="noopener noreferrer">▶ Film</a>` : ''}
+                </div>
+              </div>
               <button type="button" class="delete-custom-btn" data-del-ex="${escapeHTML(ex.id)}" aria-label="Usuń ćwiczenie ${escapeHTML(ex.name)}">✕</button>
             </div>
+            ${metaBits.length ? `<div class="ex-params">${escapeHTML(metaBits.join(' · '))}</div>` : ''}
+            ${ex.note ? `<div class="ex-note">${escapeHTML(ex.note)}</div>` : ''}
             ${lastLine ? `<div class="last-result">Ostatnio (${escapeHTML(stats.lastDate)}): ${escapeHTML(lastLine)}</div>` : ''}
             <div class="sets-list">${setsHtml}</div>
             <div class="exercise-footer">

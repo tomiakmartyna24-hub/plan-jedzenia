@@ -1,7 +1,49 @@
 {
-  "version": "2026-12-19-v2 (Sobota–Wtorek)",
+  "version": "2026-12-19-v4 (Plan treningowy + Sobota–Wtorek)",
   "title": "Plan Jedzenia",
   "subtitle": "Sobota – Wtorek · 1650 kcal MINICUT",
+  "workouts": [
+    {
+      "id": "dol-1",
+      "name": "Dół I + Plecy",
+      "exercises": [
+        { "id": "d1-1", "name": "Negatywy", "toFailure": true, "warmup": "1", "targetReps": "MAX", "rir": "1", "rest": "3–5 min", "tempo": "3-0-0-0", "progression": "+powt.", "note": "Jak są 3/4 powt. na serię to robimy klasyczne podciąganie", "video": "https://www.youtube.com/watch?v=EkpJkHpJXmM", "setsCount": 3 },
+        { "id": "d1-2", "name": "RDL ze sztangą", "toFailure": false, "warmup": "2/3", "targetReps": "8", "rir": "1/2", "rest": "3–5 min", "tempo": "3-0-1-2", "progression": "+kg", "note": "", "video": "https://www.youtube.com/watch?v=EbKvGj5QF00", "setsCount": 3 },
+        { "id": "d1-3", "name": "Zakroki ze sztangą na smithie", "toFailure": true, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-1", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/ngxMg0nuPyY", "setsCount": 3 },
+        { "id": "d1-4", "name": "Hip thrust na maszynie", "toFailure": true, "warmup": "2", "targetReps": "8", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/V74XWj9FXAc", "setsCount": 3 },
+        { "id": "d1-5", "name": "Uginanie nóg na maszynie siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/YJHMwlp4kP8", "setsCount": 3 },
+        { "id": "d1-6", "name": "Przysiad sumo z hantlem", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-2-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/sQ-lwJtpwUc", "setsCount": 2 },
+        { "id": "d1-7", "name": "Allahy siedząc", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "2 min", "tempo": "3-0-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE", "setsCount": 3 }
+      ]
+    },
+    {
+      "id": "gora",
+      "name": "Góra",
+      "exercises": [
+        { "id": "g-1", "name": "Wiosłowanie na maszynie łokcie szeroko (czworoboczny)", "toFailure": true, "warmup": "2", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/NOVwAWGi3nE", "setsCount": 4 },
+        { "id": "g-2", "name": "Ściąganie drążka wyciągu górnego nachwytem", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/kildLZv7ncs", "setsCount": 3 },
+        { "id": "g-3", "name": "Wyciskanie hantli nad głowę siedząc", "toFailure": true, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-1-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/4rSQmiuVGJk", "setsCount": 3 },
+        { "id": "g-4", "name": "Wiosłowanie hantlem jednorącz", "toFailure": true, "warmup": "1", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/bY3UIv9My9s", "setsCount": 3 },
+        { "id": "g-5", "name": "Wznosy bokiem hantlami siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/fiHMNPODkOA", "setsCount": 3 },
+        { "id": "g-6", "name": "Wznosy przodem na wyciągu", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/lB3fFb9IWQw", "setsCount": 3 },
+        { "id": "g-7", "name": "Odwrotne rozpiętki siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "3-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/7tJ5ozfR6bk", "setsCount": 2 },
+        { "id": "g-8", "name": "Martwy robak", "toFailure": false, "warmup": "0", "targetReps": "MAX", "rir": "0", "rest": "2 min", "tempo": "X", "progression": "+powt.", "note": "", "video": "https://www.youtube.com/watch?v=AIuf6LGHUJ8", "setsCount": 3 }
+      ]
+    },
+    {
+      "id": "dol-2",
+      "name": "Dół II",
+      "exercises": [
+        { "id": "d2-1", "name": "Hip thrust ze sztangą", "toFailure": true, "warmup": "2/3", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "1-0-1-0", "progression": "+kg", "note": "", "video": "https://www.youtube.com/watch?v=zj6IrdvL9Ps", "setsCount": 3 },
+        { "id": "d2-2", "name": "Bułgary na smithie", "toFailure": false, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/UxakEBOnfsk", "setsCount": 3 },
+        { "id": "d2-3", "name": "RDL belt squat", "toFailure": false, "warmup": "2", "targetReps": "8", "rir": "1", "rest": "3–5 min", "tempo": "3-1-1-2", "progression": "+kg", "note": "", "video": "https://www.youtube.com/shorts/dgK1zx4Rj0k", "setsCount": 3 },
+        { "id": "d2-4", "name": "Step up supported", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "3-1-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/Ey2H3-zmzSk", "setsCount": 3 },
+        { "id": "d2-5", "name": "Wyprosty nóg na maszynie siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/5drkPVjlnko", "setsCount": 2 },
+        { "id": "d2-6", "name": "Single RDL", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1/2", "rest": "3 min", "tempo": "3-1-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/FoKk-uqMzz0", "setsCount": 3 },
+        { "id": "d2-7", "name": "Allahy siedząc", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "2 min", "tempo": "3-0-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE", "setsCount": 3 }
+      ]
+    }
+  ],
   "favoriteRecipes": [
     {
       "id": "fav-curry",
