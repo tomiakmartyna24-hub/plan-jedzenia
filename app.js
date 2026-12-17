@@ -39,10 +39,29 @@ const DEFAULT_WORKOUTS = [
 ];
 
 let planData = null;
+let activeTab = 'meals';
 let activeDayId = null;
 let activeTripId = 'all';
 let activeWorkoutId = null;
 let enteredPin = '';
+
+function updateHeaderForTab(tab) {
+  const titleEl = document.getElementById('plan-title');
+  const subEl = document.getElementById('plan-subtitle');
+  if (tab === 'meals') {
+    titleEl.textContent = (planData && planData.title) || 'Plan Jedzenia';
+    subEl.textContent = (planData && planData.subtitle) || '1650 kcal MINICUT';
+  } else if (tab === 'shopping') {
+    titleEl.textContent = 'Lista Zakupów';
+    subEl.textContent = 'Podział na tury zakupowe';
+  } else if (tab === 'workout') {
+    titleEl.textContent = 'Plan Treningowy';
+    subEl.textContent = 'Blok 26.10 – 25.01 · 3 dni';
+  } else if (tab === 'tracker') {
+    titleEl.textContent = 'Tracker';
+    subEl.textContent = 'Kroki · Woda 2,5 L · Cardio';
+  }
+}
 
 function fnv1a(str) {
   let h = 0x811c9dc5;
@@ -212,8 +231,7 @@ async function loadPlan(forceFresh = false) {
     }
     localStorage.setItem(STORAGE_KEYS.planVersion, planData.version);
 
-    document.getElementById('plan-title').textContent = planData.title || 'Plan Jedzenia';
-    document.getElementById('plan-subtitle').textContent = planData.subtitle || '';
+    updateHeaderForTab(activeTab);
 
     const dayNames = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
     const todayName = dayNames[new Date().getDay()];
@@ -983,10 +1001,12 @@ document.getElementById('save-workout-btn').addEventListener('click', () => {
   setTimeout(() => { statusEl.textContent = ''; }, 4000);
 });
 
-/* ---------- TAB 4: TRACKER (STEPS + 163CM TREADMILL + WATER + CARDIO) ---------- */
-function calcTreadmillSteps(minutes, speedKmh, heightCm = USER_HEIGHT_CM) {
-  const baseStepM = Math.max(0.42, Math.min(0.78, 0.45 + (speedKmh - 2.0) * 0.065));
-  const stepM = baseStepM * (heightCm / 163);
+/* ---------- TAB 4: TRACKER (STEPS + EXACT TREADMILL CALIBRATION + WATER + CARDIO) ---------- */
+function calcTreadmillSteps(minutes, speedKmh) {
+  // Exact personal calibration: 100 steps at 2.0 km/h = 1:28 (88 s) -> L_ref = 0.48889 m
+  // Biomechanical gait scaling with speed: L(v) = L_ref * (v / 2.0)^0.42
+  const refStepM = (2000 / 3600) * 88 / 100; // 0.488888... m
+  const stepM = refStepM * Math.pow(Math.max(0.5, speedKmh) / 2.0, 0.42);
   const distanceM = speedKmh * 1000 * (minutes / 60);
   return Math.round(distanceM / stepM);
 }
@@ -1138,6 +1158,7 @@ document.querySelector('.bottom-nav').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-tab]');
   if (!btn) return;
   const tab = btn.dataset.tab;
+  activeTab = tab;
 
   document.querySelectorAll('.bottom-nav .nav-btn').forEach((b) => {
     const active = b.dataset.tab === tab;
@@ -1149,6 +1170,7 @@ document.querySelector('.bottom-nav').addEventListener('click', (e) => {
   document.querySelectorAll('.tab-panel').forEach((sec) => {
     sec.hidden = sec.id !== `tab-${tab}`;
   });
+  updateHeaderForTab(tab);
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
 
