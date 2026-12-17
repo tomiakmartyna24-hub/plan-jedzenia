@@ -158,6 +158,8 @@ function initPinGate() {
   if (localStorage.getItem(STORAGE_KEYS.unlocked) === PIN_HASH) {
     pinScreen.hidden = true;
     appShell.hidden = false;
+    renderTrackerTab();
+    renderWorkoutTab();
     loadPlan();
     return;
   }
@@ -1012,8 +1014,7 @@ function calcTreadmillSteps(minutes, speedKmh) {
 }
 
 function renderTrackerTab() {
-  if (!planData) return;
-  const targets = planData.targets;
+  const targets = (planData && planData.targets) || { phase: 'MINICUT', kcal: 1650, b: 110, t: 80, w: 120, waterMl: 2500, cardioMinGoal: 150, cardioLabel: '2–2,5 h (120–150 min)' };
   const tKey = todayKey();
 
   const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
@@ -1064,16 +1065,19 @@ function renderTrackerTab() {
     <div class="target-item"><span>Tłuszcze</span><strong>${targets.t} g</strong></div>
     <div class="target-item"><span>Węglowodany</span><strong>${targets.w} g</strong></div>
   `;
-  document.getElementById('plan-updated-at').textContent = `Wersja planu: ${planData.version}`;
+  document.getElementById('plan-updated-at').textContent = `Wersja planu: ${(planData && planData.version) || 'lokalna'}`;
 }
 
-document.getElementById('watch-steps-input').addEventListener('input', (e) => {
+function handleWatchStepsSave(e) {
   const val = Math.max(0, parseInt(e.target.value, 10) || 0);
   const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
   watchStore[todayKey()] = val;
   saveJSON(STORAGE_KEYS.watchSteps, watchStore);
   renderTrackerTab();
-});
+}
+
+document.getElementById('watch-steps-input').addEventListener('input', handleWatchStepsSave);
+document.getElementById('watch-steps-input').addEventListener('change', handleWatchStepsSave);
 
 document.getElementById('tm-add-btn').addEventListener('click', () => {
   const minutes = Math.max(1, parseInt(document.getElementById('tm-minutes').value, 10) || 0);
