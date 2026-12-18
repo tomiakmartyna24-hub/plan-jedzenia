@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19-v5 (Piątek 2 opcje + Sobota–Wtorek)",
+  "version": "2026-12-19-v6 (Piątek–Wtorek · kawa + dokładne makro)",
   "title": "Plan Jedzenia",
   "subtitle": "Piątek – Wtorek · 1650 kcal MINICUT",
   "workouts": [
@@ -7,40 +7,326 @@
       "id": "dol-1",
       "name": "Dół I + Plecy",
       "exercises": [
-        { "id": "d1-1", "name": "Negatywy", "toFailure": true, "warmup": "1", "targetReps": "MAX", "rir": "1", "rest": "3–5 min", "tempo": "3-0-0-0", "progression": "+powt.", "note": "Jak są 3/4 powt. na serię to robimy klasyczne podciąganie", "video": "https://www.youtube.com/watch?v=EkpJkHpJXmM", "setsCount": 3 },
-        { "id": "d1-2", "name": "RDL ze sztangą", "toFailure": false, "warmup": "2/3", "targetReps": "8", "rir": "1/2", "rest": "3–5 min", "tempo": "3-0-1-2", "progression": "+kg", "note": "", "video": "https://www.youtube.com/watch?v=EbKvGj5QF00", "setsCount": 3 },
-        { "id": "d1-3", "name": "Zakroki ze sztangą na smithie", "toFailure": true, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-1", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/ngxMg0nuPyY", "setsCount": 3 },
-        { "id": "d1-4", "name": "Hip thrust na maszynie", "toFailure": true, "warmup": "2", "targetReps": "8", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/V74XWj9FXAc", "setsCount": 3 },
-        { "id": "d1-5", "name": "Uginanie nóg na maszynie siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/YJHMwlp4kP8", "setsCount": 3 },
-        { "id": "d1-6", "name": "Przysiad sumo z hantlem", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-2-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/sQ-lwJtpwUc", "setsCount": 2 },
-        { "id": "d1-7", "name": "Allahy siedząc", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "2 min", "tempo": "3-0-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE", "setsCount": 3 }
+        {
+          "id": "d1-1",
+          "name": "Negatywy",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "MAX",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "3-0-0-0",
+          "progression": "+powt.",
+          "note": "Jak są 3/4 powt. na serię to robimy klasyczne podciąganie",
+          "video": "https://www.youtube.com/watch?v=EkpJkHpJXmM",
+          "setsCount": 3
+        },
+        {
+          "id": "d1-2",
+          "name": "RDL ze sztangą",
+          "toFailure": false,
+          "warmup": "2/3",
+          "targetReps": "8",
+          "rir": "1/2",
+          "rest": "3–5 min",
+          "tempo": "3-0-1-2",
+          "progression": "+kg",
+          "note": "",
+          "video": "https://www.youtube.com/watch?v=EbKvGj5QF00",
+          "setsCount": 3
+        },
+        {
+          "id": "d1-3",
+          "name": "Zakroki ze sztangą na smithie",
+          "toFailure": true,
+          "warmup": "1/2",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "2-1-1-1",
+          "progression": "6–10 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/ngxMg0nuPyY",
+          "setsCount": 3
+        },
+        {
+          "id": "d1-4",
+          "name": "Hip thrust na maszynie",
+          "toFailure": true,
+          "warmup": "2",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "2-1-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/V74XWj9FXAc",
+          "setsCount": 3
+        },
+        {
+          "id": "d1-5",
+          "name": "Uginanie nóg na maszynie siedząc",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-1-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/YJHMwlp4kP8",
+          "setsCount": 3
+        },
+        {
+          "id": "d1-6",
+          "name": "Przysiad sumo z hantlem",
+          "toFailure": true,
+          "warmup": "0",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-2-1-2",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/sQ-lwJtpwUc",
+          "setsCount": 2
+        },
+        {
+          "id": "d1-7",
+          "name": "Allahy siedząc",
+          "toFailure": true,
+          "warmup": "0",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "2 min",
+          "tempo": "3-0-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE",
+          "setsCount": 3
+        }
       ]
     },
     {
       "id": "gora",
       "name": "Góra",
       "exercises": [
-        { "id": "g-1", "name": "Wiosłowanie na maszynie łokcie szeroko (czworoboczny)", "toFailure": true, "warmup": "2", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/NOVwAWGi3nE", "setsCount": 4 },
-        { "id": "g-2", "name": "Ściąganie drążka wyciągu górnego nachwytem", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/kildLZv7ncs", "setsCount": 3 },
-        { "id": "g-3", "name": "Wyciskanie hantli nad głowę siedząc", "toFailure": true, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-1-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/4rSQmiuVGJk", "setsCount": 3 },
-        { "id": "g-4", "name": "Wiosłowanie hantlem jednorącz", "toFailure": true, "warmup": "1", "targetReps": "6", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/bY3UIv9My9s", "setsCount": 3 },
-        { "id": "g-5", "name": "Wznosy bokiem hantlami siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/fiHMNPODkOA", "setsCount": 3 },
-        { "id": "g-6", "name": "Wznosy przodem na wyciągu", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/lB3fFb9IWQw", "setsCount": 3 },
-        { "id": "g-7", "name": "Odwrotne rozpiętki siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "3-1-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/7tJ5ozfR6bk", "setsCount": 2 },
-        { "id": "g-8", "name": "Martwy robak", "toFailure": false, "warmup": "0", "targetReps": "MAX", "rir": "0", "rest": "2 min", "tempo": "X", "progression": "+powt.", "note": "", "video": "https://www.youtube.com/watch?v=AIuf6LGHUJ8", "setsCount": 3 }
+        {
+          "id": "g-1",
+          "name": "Wiosłowanie na maszynie łokcie szeroko (czworoboczny)",
+          "toFailure": true,
+          "warmup": "2",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-1-1-1",
+          "progression": "6–10 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/NOVwAWGi3nE",
+          "setsCount": 4
+        },
+        {
+          "id": "g-2",
+          "name": "Ściąganie drążka wyciągu górnego nachwytem",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-0-1-0",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/kildLZv7ncs",
+          "setsCount": 3
+        },
+        {
+          "id": "g-3",
+          "name": "Wyciskanie hantli nad głowę siedząc",
+          "toFailure": true,
+          "warmup": "1/2",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-1-1-0",
+          "progression": "6–10 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/4rSQmiuVGJk",
+          "setsCount": 3
+        },
+        {
+          "id": "g-4",
+          "name": "Wiosłowanie hantlem jednorącz",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-0-1-0",
+          "progression": "6–10 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/bY3UIv9My9s",
+          "setsCount": 3
+        },
+        {
+          "id": "g-5",
+          "name": "Wznosy bokiem hantlami siedząc",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-1-1-0",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/fiHMNPODkOA",
+          "setsCount": 3
+        },
+        {
+          "id": "g-6",
+          "name": "Wznosy przodem na wyciągu",
+          "toFailure": true,
+          "warmup": "0",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-1-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/lB3fFb9IWQw",
+          "setsCount": 3
+        },
+        {
+          "id": "g-7",
+          "name": "Odwrotne rozpiętki siedząc",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "3-1-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/7tJ5ozfR6bk",
+          "setsCount": 2
+        },
+        {
+          "id": "g-8",
+          "name": "Martwy robak",
+          "toFailure": false,
+          "warmup": "0",
+          "targetReps": "MAX",
+          "rir": "0",
+          "rest": "2 min",
+          "tempo": "X",
+          "progression": "+powt.",
+          "note": "",
+          "video": "https://www.youtube.com/watch?v=AIuf6LGHUJ8",
+          "setsCount": 3
+        }
       ]
     },
     {
       "id": "dol-2",
       "name": "Dół II",
       "exercises": [
-        { "id": "d2-1", "name": "Hip thrust ze sztangą", "toFailure": true, "warmup": "2/3", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "1-0-1-0", "progression": "+kg", "note": "", "video": "https://www.youtube.com/watch?v=zj6IrdvL9Ps", "setsCount": 3 },
-        { "id": "d2-2", "name": "Bułgary na smithie", "toFailure": false, "warmup": "1/2", "targetReps": "6", "rir": "1", "rest": "3–5 min", "tempo": "2-1-1-0", "progression": "6–10 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/UxakEBOnfsk", "setsCount": 3 },
-        { "id": "d2-3", "name": "RDL belt squat", "toFailure": false, "warmup": "2", "targetReps": "8", "rir": "1", "rest": "3–5 min", "tempo": "3-1-1-2", "progression": "+kg", "note": "", "video": "https://www.youtube.com/shorts/dgK1zx4Rj0k", "setsCount": 3 },
-        { "id": "d2-4", "name": "Step up supported", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "3-1-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/Ey2H3-zmzSk", "setsCount": 3 },
-        { "id": "d2-5", "name": "Wyprosty nóg na maszynie siedząc", "toFailure": true, "warmup": "1", "targetReps": "8", "rir": "1", "rest": "3 min", "tempo": "2-0-1-0", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/5drkPVjlnko", "setsCount": 2 },
-        { "id": "d2-6", "name": "Single RDL", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1/2", "rest": "3 min", "tempo": "3-1-1-2", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/shorts/FoKk-uqMzz0", "setsCount": 3 },
-        { "id": "d2-7", "name": "Allahy siedząc", "toFailure": true, "warmup": "0", "targetReps": "8", "rir": "1", "rest": "2 min", "tempo": "3-0-1-1", "progression": "8–12 powt. / +kg", "note": "", "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE", "setsCount": 3 }
+        {
+          "id": "d2-1",
+          "name": "Hip thrust ze sztangą",
+          "toFailure": true,
+          "warmup": "2/3",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "1-0-1-0",
+          "progression": "+kg",
+          "note": "",
+          "video": "https://www.youtube.com/watch?v=zj6IrdvL9Ps",
+          "setsCount": 3
+        },
+        {
+          "id": "d2-2",
+          "name": "Bułgary na smithie",
+          "toFailure": false,
+          "warmup": "1/2",
+          "targetReps": "6",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "2-1-1-0",
+          "progression": "6–10 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/UxakEBOnfsk",
+          "setsCount": 3
+        },
+        {
+          "id": "d2-3",
+          "name": "RDL belt squat",
+          "toFailure": false,
+          "warmup": "2",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3–5 min",
+          "tempo": "3-1-1-2",
+          "progression": "+kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/dgK1zx4Rj0k",
+          "setsCount": 3
+        },
+        {
+          "id": "d2-4",
+          "name": "Step up supported",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "3-1-1-2",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/Ey2H3-zmzSk",
+          "setsCount": 3
+        },
+        {
+          "id": "d2-5",
+          "name": "Wyprosty nóg na maszynie siedząc",
+          "toFailure": true,
+          "warmup": "1",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "3 min",
+          "tempo": "2-0-1-0",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/5drkPVjlnko",
+          "setsCount": 2
+        },
+        {
+          "id": "d2-6",
+          "name": "Single RDL",
+          "toFailure": true,
+          "warmup": "0",
+          "targetReps": "8",
+          "rir": "1/2",
+          "rest": "3 min",
+          "tempo": "3-1-1-2",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/shorts/FoKk-uqMzz0",
+          "setsCount": 3
+        },
+        {
+          "id": "d2-7",
+          "name": "Allahy siedząc",
+          "toFailure": true,
+          "warmup": "0",
+          "targetReps": "8",
+          "rir": "1",
+          "rest": "2 min",
+          "tempo": "3-0-1-1",
+          "progression": "8–12 powt. / +kg",
+          "note": "",
+          "video": "https://www.youtube.com/watch?v=W8fWZhf-qPE",
+          "setsCount": 3
+        }
       ]
     }
   ],
@@ -48,58 +334,188 @@
     {
       "id": "fav-curry",
       "title": "Kurczak curry ze złocistym ryżem",
-      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 31", "type": "fav" }],
-      "macros": { "kcal": 624, "b": 47, "t": 17, "w": 67 },
-      "ingredients": ["160 g medalionów z kurczaka", "70 g ryżu basmati (suchy)", "80 g jogurtu naturalnego 2%", "10 g musztardy, 12 g oliwy, curry, kurkuma", "Surówka: sałata, pomidor, ogórek, ocet"],
-      "steps": ["Ugotuj ryż z kurkumą i curry.", "Usmaż przyprawionego kurczaka na oliwie, zdejmij z ognia i wymieszaj z jogurtem i musztardą."]
+      "badges": [
+        {
+          "label": "Obiad potreningowy",
+          "type": "postworkout"
+        },
+        {
+          "label": "Przepiśnik str. 31",
+          "type": "fav"
+        }
+      ],
+      "macros": {
+        "kcal": 685,
+        "b": 56,
+        "t": 19,
+        "w": 67
+      },
+      "ingredients": [
+        "200 g medalionów z kurczaka (Rzeźnik)",
+        "75 g ryżu basmati (suchy)",
+        "60 g jogurtu naturalnego bez laktozy (Zott Primo)",
+        "10 g musztardy Dijon (Kania), 12 g oliwy, curry, kurkuma",
+        "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet"
+      ],
+      "steps": [
+        "Ugotuj ryż z kurkumą i curry.",
+        "Usmaż przyprawionego kurczaka na oliwie, zdejmij z ognia i wymieszaj z jogurtem i musztardą Dijon."
+      ]
     },
     {
       "id": "fav-carbonara",
-      "title": "Carbonara z kurczakiem",
-      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 29", "type": "fav" }],
-      "macros": { "kcal": 708, "b": 52, "t": 24, "w": 67 },
-      "ingredients": ["120 g medalionów z kurczaka", "90 g makaronu spaghetti (suchy)", "1 jajko + 25 g sera żółtego + 40 ml mleka 2%", "8 g oliwy, gałka muszkatołowa, woda z makaronu"],
-      "steps": ["Ugotuj makaron al dente, zachowaj trochę wody.", "Podsmaż kurczaka z gałką, dorzuć makaron, zmniejsz ogień i szybko wymieszaj z roztrzepanym jajkiem, mlekiem, serem i wodą z makaronu."]
+      "title": "Carbonara z kurczakiem (spaghetti pełnoziarniste)",
+      "badges": [
+        {
+          "label": "Obiad potreningowy",
+          "type": "postworkout"
+        },
+        {
+          "label": "Przepiśnik str. 29",
+          "type": "fav"
+        }
+      ],
+      "macros": {
+        "kcal": 653,
+        "b": 50,
+        "t": 22,
+        "w": 58
+      },
+      "ingredients": [
+        "120 g medalionów z kurczaka (Rzeźnik)",
+        "90 g makaronu spaghetti pełnoziarnistego (Combino, suchy)",
+        "1 jajko + 10 g sera żółtego + 40 ml mleka Łaciate 3,2% bez laktozy",
+        "8 g oliwy, gałka muszkatołowa, woda z makaronu"
+      ],
+      "steps": [
+        "Ugotuj makaron al dente, zachowaj trochę wody.",
+        "Podsmaż kurczaka z gałką, dorzuć makaron, zmniejsz ogień i szybko wymieszaj z roztrzepanym jajkiem, mlekiem, serem i wodą z makaronu."
+      ]
     },
     {
       "id": "fav-penne",
       "title": "Makaron penne z indykiem mielonym i pomidorami",
-      "badges": [{ "label": "Obiad potreningowy", "type": "postworkout" }, { "label": "Przepiśnik str. 36", "type": "fav" }],
-      "macros": { "kcal": 652, "b": 43, "t": 16, "w": 81 },
-      "ingredients": ["135 g mięsa mielonego z indyka (1/3 tacki 400 g)", "90 g makaronu penne (suchy)", "170 g passaty pomidorowej + 50 g papryki", "60 g jogurtu naturalnego 2% + 5 g oliwy, bazylia, oregano"],
-      "steps": ["Podsmaż indyka z papryką i przyprawami, zalej passatą i duś 10 min.", "Wymieszaj z makaronem, a na wyłączonym palniku dodaj jogurt naturalny."]
+      "badges": [
+        {
+          "label": "Obiad potreningowy",
+          "type": "postworkout"
+        },
+        {
+          "label": "Przepiśnik str. 36",
+          "type": "fav"
+        }
+      ],
+      "macros": {
+        "kcal": 607,
+        "b": 36,
+        "t": 15,
+        "w": 79
+      },
+      "ingredients": [
+        "100 g mięsa mielonego z indyka (1/4 tacki 400 g)",
+        "95 g makaronu penne (suchy)",
+        "125 g passaty pomidorowej + 40 g papryki",
+        "60 g jogurtu naturalnego bez laktozy (Zott Primo) + 4 g oliwy, bazylia, oregano"
+      ],
+      "steps": [
+        "Podsmaż indyka z papryką i przyprawami, zalej passatą i duś 10 min.",
+        "Wymieszaj z makaronem, a na wyłączonym palniku dodaj jogurt naturalny."
+      ]
     },
     {
       "id": "fav-salatka",
-      "title": "Sałatka z kurczakiem, fetą i pestkami dyni",
-      "badges": [{ "label": "Do pracy na zimno", "type": "cold" }],
-      "macros": { "kcal": 580, "b": 46, "t": 38, "w": 14 },
-      "ingredients": ["120 g usmażonych medalionów z kurczaka", "75 g fety / Favity + 15 g pestek dyni + 12 g oliwy", "60 g miksu sałat, 100 g pomidora, 80 g ogórka, 50 g papryki"],
-      "steps": ["Pokrój warzywa i fetę, dorzuć kurczaka i pestki, polej oliwą tuż przed jedzeniem."]
+      "title": "Sałatka z kurczakiem, Fetą Pilos i pestkami dyni",
+      "badges": [
+        {
+          "label": "Do pracy na zimno",
+          "type": "cold"
+        }
+      ],
+      "macros": {
+        "kcal": 537,
+        "b": 54,
+        "t": 30,
+        "w": 9
+      },
+      "ingredients": [
+        "180 g usmażonych medalionów z kurczaka (Rzeźnik)",
+        "60 g Fety greckiej (Pilos) + 5 g pestek dyni (Alesto) + 9 g oliwy",
+        "60 g miksu sałat z rukolą, 100 g pomidora, 80 g ogórka, 50 g papryki"
+      ],
+      "steps": [
+        "Pokrój warzywa i fetę, dorzuć kurczaka i pestki, polej oliwą tuż przed jedzeniem."
+      ]
     },
     {
       "id": "fav-grani",
-      "title": "Serek wiejski Grani na słono z fetą i pestkami",
-      "badges": [{ "label": "Do pracy na zimno", "type": "cold" }],
-      "macros": { "kcal": 592, "b": 40, "t": 42, "w": 15 },
-      "ingredients": ["200 g serka wiejskiego Grani / Piątnica", "75 g fety + 15 g pestek dyni + 8 g oliwy", "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, pieprz"],
-      "steps": ["Wymieszaj serek z pokrojonymi warzywami, fetą, pestkami i oliwą."]
+      "title": "Serek wiejski Grani na słono z Fetą Pilos i pestkami",
+      "badges": [
+        {
+          "label": "Do pracy na zimno",
+          "type": "cold"
+        }
+      ],
+      "macros": {
+        "kcal": 476,
+        "b": 38,
+        "t": 31,
+        "w": 11
+      },
+      "ingredients": [
+        "200 g serka wiejskiego Grani / Piątnica",
+        "65 g Fety greckiej (Pilos) + 10 g pestek dyni (Alesto)",
+        "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, pieprz"
+      ],
+      "steps": [
+        "Wymieszaj serek z pokrojonymi warzywami, fetą i pestkami dyni."
+      ]
     },
     {
       "id": "fav-jajka",
       "title": "Jajecznica lub jajka na miękko z awokado i chlebem",
-      "badges": [{ "label": "Śniadanie / Kolacja", "type": "" }],
-      "macros": { "kcal": 430, "b": 19, "t": 27, "w": 27 },
-      "ingredients": ["2 jajka (110 g) + ew. 5–10 g masła", "1/2 awokado (70 g) + 1–2 kromki chleba żytniego (45–65 g)", "100 g pomidora, sól, pieprz"],
-      "steps": ["Zrób jajecznicę lub jajka na miękko, podaj z awokado, pieczywem i pomidorem."]
+      "badges": [
+        {
+          "label": "Śniadanie / Kolacja",
+          "type": ""
+        }
+      ],
+      "macros": {
+        "kcal": 430,
+        "b": 19,
+        "t": 27,
+        "w": 27
+      },
+      "ingredients": [
+        "2 jajka (110 g) + ew. 5–10 g masła",
+        "1/2 awokado (70 g) + 1–2 kromki chleba żytniego (45–65 g)",
+        "100 g pomidora, sól, pieprz"
+      ],
+      "steps": [
+        "Zrób jajecznicę lub jajka na miękko, podaj z awokado, pieczywem i pomidorem."
+      ]
     },
     {
       "id": "fav-caprese",
       "title": "Mini Caprese",
-      "badges": [{ "label": "Mini kolacja", "type": "" }],
-      "macros": { "kcal": 322, "b": 25, "t": 22, "w": 8 },
-      "ingredients": ["1 kulka mozzarelli light (125 g)", "150 g pomidorów + 10 g oliwy + świeża bazylia"],
-      "steps": ["Pokrój w plastry, skrop oliwą, dopraw solą, pieprzem i bazylią."]
+      "badges": [
+        {
+          "label": "Mini kolacja",
+          "type": ""
+        }
+      ],
+      "macros": {
+        "kcal": 315,
+        "b": 26,
+        "t": 21,
+        "w": 6
+      },
+      "ingredients": [
+        "1 kulka mozzarelli light Delikate (125 g)",
+        "150 g pomidorów + 10 g oliwy + świeża bazylia"
+      ],
+      "steps": [
+        "Pokrój w plastry, skrop oliwą, dopraw solą, pieprzem i bazylią."
+      ]
     }
   ],
   "targets": {
@@ -113,194 +529,463 @@
     "cardioLabel": "2–2,5 h (120–150 min)"
   },
   "inFridge": [
-    "Skyr waniliowy 1 kg (zużywasz 480–580 g)",
-    "Twaróg light Delikate 250 g (zużywasz cały w weekend)"
+    "Medaliony z kurczaka Rzeźnik 700 g (ważne do poniedziałku 21.12 — zużywasz całe 700 g: Pt 200 g + Sob 200 g + Ndz 120 g + Pon 180 g)",
+    "Twaróg light Delikate 250 g (zużywasz cały w weekend: 125 g Sob + 125 g Ndz)",
+    "Zott Primo jogurt bez laktozy 180 g (zużywasz cały: 60 g Sob + 60 g Pon + 60 g Wt)",
+    "Pilos Feta grecka 200 g (zużywasz 125 g w Pon/Wt, 75 g zostaje na Środę)",
+    "Mix sałat z rukolą Chef Select 160 g (zużywasz cały: 50 g Pt + 50 g Sob + 60 g Pon)",
+    "Skyr waniliowy 1 kg (zużywasz 230 g: 80 g Sob + 150 g Wt)",
+    "Mleko Łaciate bez laktozy 3,2% (kawa w domu 130 g/dzień + 40 ml do Carbonary)"
   ],
   "shoppingTrips": [
-    { "id": "weekend", "label": "Zakupy jutro (Piątek + Weekend + Pon rano)" },
-    { "id": "monday", "label": "Poniedziałek po siłowni" }
+    {
+      "id": "weekend",
+      "label": "Zakupy zrobione (Piątek + Weekend + Pon rano)"
+    },
+    {
+      "id": "monday",
+      "label": "Poniedziałek po siłowni"
+    }
   ],
   "shoppingItems": [
-    { "id": "w-praca-pt", "trip": "weekend", "category": "Do pracy (Piątek)", "name": "Sałatka Cezar Fit & Easy (180 g) LUB Spaghetti Come a Casa (400 g)", "amount": "1 opakowanie", "note": "Wybierz co będzie w sklepie i przełącz zakładkę Pt · Cezar lub Pt · Spaghetti" },
-    { "id": "w-kurczak", "trip": "weekend", "category": "Mięso", "name": "Medaliony z fileta z kurczaka", "amount": "600 g (tacka 400 g + 200 g)", "note": "Piątek 200 g, Sobota 160 g, Niedziela 120 g, Poniedziałek 120 g (ew. 2×400 g i 200 g zamrozić)" },
-    { "id": "w-serek-pt", "trip": "weekend", "category": "Nabiał i jajka", "name": "Serek wiejski High Protein (Piątnica)", "amount": "1 kubeczek (200 g)", "note": "Piątek kolacja na słono (jeśli zwykły Grani, odejmij 4 g oliwy)" },
-    { "id": "w-jajka", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jajka", "amount": "6 szt.", "note": "Zużyjesz 5 szt. (Sob + Ndz)" },
-    { "id": "w-mozz", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mozzarella light", "amount": "1 kulka (125 g)", "note": "Niedziela Mini Caprese" },
-    { "id": "w-jogurt", "trip": "weekend", "category": "Nabiał i jajka", "name": "Jogurt naturalny 2%", "amount": "1 mały kubeczek (200 g)", "note": "Zaczynasz w Sobotę, reszta na Pon/Wt" },
-    { "id": "w-feta", "trip": "weekend", "category": "Nabiał i jajka", "name": "Ser typu feta / Favita", "amount": "1 mała kostka (150 g)", "note": "Potrzebna już w Pon rano do sałatki" },
-    { "id": "w-ser", "trip": "weekend", "category": "Nabiał i jajka", "name": "Ser żółty (np. Gouda)", "amount": "min. 25 g", "note": "Niedziela Carbonara" },
-    { "id": "w-mleko", "trip": "weekend", "category": "Nabiał i jajka", "name": "Mleko 2%", "amount": "40 ml", "note": "Jeśli nie masz w domu" },
-    { "id": "w-maslo", "trip": "weekend", "category": "Nabiał i jajka", "name": "Masło", "amount": "10 g", "note": "Jeśli nie masz w domu" },
-    { "id": "w-awokado", "trip": "weekend", "category": "Warzywa", "name": "Awokado (duże, dojrzałe)", "amount": "1 szt.", "note": "Połówka w Sobotę, połówka w Niedzielę" },
-    { "id": "w-salata", "trip": "weekend", "category": "Warzywa", "name": "Miks sałat", "amount": "1 duża paczka (150–170 g)", "note": "Piątek + Sobota + Poniedziałek do pracy" },
-    { "id": "w-pomidor", "trip": "weekend", "category": "Warzywa", "name": "Pomidory", "amount": "6–7 szt. (~750 g)", "note": "Na Piątek, weekend i Pon (ew. 1 szt. dokupisz w Pon)" },
-    { "id": "w-ogorek", "trip": "weekend", "category": "Warzywa", "name": "Ogórek szklarniowy", "amount": "2 szt.", "note": "Starczy na Piątek, Sob, Pon i Wt" },
-    { "id": "w-rzodkiewka", "trip": "weekend", "category": "Warzywa", "name": "Rzodkiewka", "amount": "1 duży pęczek (lub 2 małe)", "note": "Starczy na Piątek, Sob, Ndz i Wt" },
-    { "id": "w-papryka", "trip": "weekend", "category": "Warzywa", "name": "Papryka", "amount": "1 średnia szt.", "note": "Kawałek w Pon do sałatki, reszta do sosu" },
-    { "id": "w-ziola", "trip": "weekend", "category": "Warzywa", "name": "Szczypiorek i świeża bazylia", "amount": "opcjonalnie", "note": "Do twarożku, serka i Mini Caprese" },
-    { "id": "w-nerkowce", "trip": "weekend", "category": "Suche i dodatki", "name": "Orzechy nerkowca", "amount": "min. 90 g", "note": "Piątek (30 g) + Pon (30 g) + Wt (30 g) rano do pracy" },
-    { "id": "w-pestki", "trip": "weekend", "category": "Suche i dodatki", "name": "Pestki dyni", "amount": "min. 50 g", "note": "Piątek (20 g) + Pon (15 g) + Wt (15 g)" },
-    { "id": "w-maslo-o", "trip": "weekend", "category": "Suche i dodatki", "name": "Masło orzechowe 100%", "amount": "min. 70 g", "note": "Od Soboty" },
-    { "id": "w-czekolada", "trip": "weekend", "category": "Suche i dodatki", "name": "Gorzka czekolada 70%", "amount": "min. 15 g", "note": "Sobota kolacja" },
-    { "id": "w-ryz", "trip": "weekend", "category": "Suche i dodatki", "name": "Ryż basmati", "amount": "min. 160 g", "note": "Piątek (40–90 g zależnie od opcji) + Sobota (70 g)" },
-    { "id": "w-spaghetti", "trip": "weekend", "category": "Suche i dodatki", "name": "Makaron spaghetti", "amount": "min. 90 g", "note": "Niedziela Carbonara" },
-    { "id": "w-chleb", "trip": "weekend", "category": "Suche i dodatki", "name": "Chleb żytni", "amount": "3 kromki (~110 g)", "note": "Sobota + Niedziela" },
-    { "id": "w-oliwa", "trip": "weekend", "category": "Suche i dodatki", "name": "Oliwa z oliwek, musztarda, przyprawy", "amount": "sprawdź szafkę", "note": "Curry, kurkuma, gałka muszkatołowa, zioła prowansalskie, czosnek" },
-
-    { "id": "m-indyk", "trip": "monday", "category": "Mięso", "name": "Mięso mielone z indyka", "amount": "1 tacka (400 g)", "note": "Świeże prosto na sos na 3 porcje (Pon, Wt, Śr)" },
-    { "id": "m-passata", "trip": "monday", "category": "Suche i dodatki", "name": "Passata pomidorowa", "amount": "1 kartonik/butelka (500 g)", "note": "Cała do sosu z indykiem" },
-    { "id": "m-grani", "trip": "monday", "category": "Nabiał i jajka", "name": "Serek wiejski Grani / Piątnica", "amount": "1 kubeczek (200 g)", "note": "Na Wtorek do pracy (na słono)" },
-    { "id": "m-penne", "trip": "monday", "category": "Suche i dodatki", "name": "Makaron penne", "amount": "min. 175 g", "note": "Na Poniedziałek (90 g) i Wtorek (85 g)" },
-    { "id": "m-pomidor", "trip": "monday", "category": "Warzywa", "name": "Pomidor (opcjonalnie)", "amount": "1 szt.", "note": "Jeśli nie wzięłaś wszystkich w weekend" }
+    {
+      "id": "w-praca-pt",
+      "trip": "weekend",
+      "category": "Do pracy (Piątek)",
+      "name": "Sałatka Cezar Fit & Easy (200 g)",
+      "amount": "1 opakowanie",
+      "note": "Kupione i zjedzone w Piątek (178 kcal)"
+    },
+    {
+      "id": "w-kurczak",
+      "trip": "weekend",
+      "category": "Mięso",
+      "name": "Medaliony z fileta z kurczaka Rzeźnik",
+      "amount": "700 g (1 tacka, data 21.12)",
+      "note": "Pt 200 g + Sob 200 g + Ndz 120 g + Pon 180 g = 700 g (zero-waste!)"
+    },
+    {
+      "id": "w-serek-pt",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Łaciaty Protein+ Twarożek Grani lekki",
+      "amount": "1 kubeczek (200 g)",
+      "note": "Kupione — Piątek kolacja (190 kcal, 30 g B)"
+    },
+    {
+      "id": "w-jajka",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Jajka",
+      "amount": "6 szt.",
+      "note": "Zużyjesz 4 szt. (Sob 2 szt., Ndz 2 szt.)"
+    },
+    {
+      "id": "w-mozz",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Mozzarella light Delikate",
+      "amount": "1 kulka (125 g)",
+      "note": "Kupione — Niedziela Mini Caprese"
+    },
+    {
+      "id": "w-jogurt",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Jogurt naturalny Zott Primo bez laktozy",
+      "amount": "1 kubeczek (180 g)",
+      "note": "Kupione — 60 g Sob + 60 g Pon + 60 g Wt"
+    },
+    {
+      "id": "w-feta",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Feta grecki ser sałatkowy Pilos",
+      "amount": "1 kostka (200 g)",
+      "note": "Kupione — 60 g Pon + 65 g Wt (75 g zostanie na Śr)"
+    },
+    {
+      "id": "w-ser",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Ser żółty (np. Gouda)",
+      "amount": "min. 10 g",
+      "note": "Niedziela Carbonara (sprawdź lodówkę)"
+    },
+    {
+      "id": "w-mleko",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Mleko Łaciate UHT bez laktozy 3,2%",
+      "amount": "do kawy + Carbonary",
+      "note": "130 g/dzień do kawy w domu + 40 ml w Niedzielę"
+    },
+    {
+      "id": "w-maslo",
+      "trip": "weekend",
+      "category": "Nabiał i jajka",
+      "name": "Masło",
+      "amount": "10 g",
+      "note": "Sobota jajecznica (sprawdź lodówkę)"
+    },
+    {
+      "id": "w-awokado",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Awokado Hass",
+      "amount": "1 szt.",
+      "note": "Kupione — połówka Sob, połówka Ndz"
+    },
+    {
+      "id": "w-salata",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Mix sałat z rukolą Chef Select",
+      "amount": "1 paczka (160 g)",
+      "note": "Kupione — 50 g Pt + 50 g Sob + 60 g Pon"
+    },
+    {
+      "id": "w-pomidor",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Pomidory rzymskie",
+      "amount": "1 tacka",
+      "note": "Kupione — na Pt, weekend i Pon"
+    },
+    {
+      "id": "w-ogorek",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Ogórek szklarniowy",
+      "amount": "1–2 szt.",
+      "note": "Kupione — Pt, Sob, Pon, Wt"
+    },
+    {
+      "id": "w-rzodkiewka",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Rzodkiewki",
+      "amount": "1 paczka (250 g)",
+      "note": "Kupione — Pt, Sob, Ndz, Wt"
+    },
+    {
+      "id": "w-papryka",
+      "trip": "weekend",
+      "category": "Warzywa",
+      "name": "Papryka czerwona",
+      "amount": "1 szt.",
+      "note": "Kupione — 50 g Pon sałatka, reszta do sosu z indykiem"
+    },
+    {
+      "id": "w-nerkowce",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Orzechy nerkowca Alesto",
+      "amount": "min. 90 g",
+      "note": "Pt (30 g) + Pon (30 g) + Wt (30 g)"
+    },
+    {
+      "id": "w-pestki",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Pestki dyni Alesto Selection",
+      "amount": "1 paczka (200 g)",
+      "note": "Kupione — Pon (5 g) + Wt (10 g)"
+    },
+    {
+      "id": "w-maslo-o",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Go On Peanut Butter Smooth 100%",
+      "amount": "1 słoik (500 g)",
+      "note": "Kupione — Sob (10 g) + Wt (12 g)"
+    },
+    {
+      "id": "w-czekolada",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "E. Wedel 80% Mocno Gorzka",
+      "amount": "1 tabliczka",
+      "note": "Kupione — Sob (20 g) + Pon (20 g)"
+    },
+    {
+      "id": "w-ryz",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Ryż basmati",
+      "amount": "min. 165 g",
+      "note": "Pt (90 g) + Sob (75 g)"
+    },
+    {
+      "id": "w-spaghetti",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Combino Pełnoziarniste Spaghetti",
+      "amount": "1 paczka (500 g)",
+      "note": "Kupione — Ndz Carbonara (90 g)"
+    },
+    {
+      "id": "w-chleb",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Chleb żytni",
+      "amount": "ok. 125 g (3 kromki)",
+      "note": "Sob (45 g) + Ndz (80 g)"
+    },
+    {
+      "id": "w-oliwa",
+      "trip": "weekend",
+      "category": "Suche i dodatki",
+      "name": "Oliwa z oliwek + Musztarda Dijon Kania",
+      "amount": "musztarda kupiona",
+      "note": "Curry, kurkuma, gałka muszkatołowa, zioła prowansalskie, czosnek"
+    },
+    {
+      "id": "m-indyk",
+      "trip": "monday",
+      "category": "Mięso",
+      "name": "Mięso mielone z indyka",
+      "amount": "1 tacka (400 g)",
+      "note": "Świeże prosto na sos na 4 porcje (Pon, Wt, Śr, Czw)"
+    },
+    {
+      "id": "m-passata",
+      "trip": "monday",
+      "category": "Suche i dodatki",
+      "name": "Passata pomidorowa",
+      "amount": "1 kartonik/butelka (500 g)",
+      "note": "Cała do sosu z indykiem (4 porcje po 125 g)"
+    },
+    {
+      "id": "m-grani",
+      "trip": "monday",
+      "category": "Nabiał i jajka",
+      "name": "Serek wiejski Grani / Piątnica (klasyczny)",
+      "amount": "1 kubeczek (200 g)",
+      "note": "Na Wtorek do pracy (jeśli kupisz Protein+ Łaciaty, dodaj +4 g oliwy)"
+    },
+    {
+      "id": "m-penne",
+      "trip": "monday",
+      "category": "Suche i dodatki",
+      "name": "Makaron penne",
+      "amount": "min. 180 g",
+      "note": "Poniedziałek (95 g) + Wtorek (85 g)"
+    },
+    {
+      "id": "m-pomidor",
+      "trip": "monday",
+      "category": "Warzywa",
+      "name": "Pomidor / ogórek (opcjonalnie)",
+      "amount": "wg potrzeb",
+      "note": "Jeśli skończą się po weekendzie"
+    }
   ],
   "days": [
     {
-      "id": "piatek-cezar",
-      "name": "Pt · Cezar",
-      "mode": "Piątek (Opcja A) · Sałatka Cezar w pracy · 4 posiłki",
-      "totals": { "kcal": 1647, "b": 113, "t": 80, "w": 123 },
+      "id": "piatek",
+      "name": "Piątek",
+      "mode": "Praca 6–12 · Trening · Sałatka Cezar + 2 kawy",
+      "totals": {
+        "kcal": 1657,
+        "b": 113,
+        "t": 78,
+        "w": 118
+      },
       "meals": [
         {
-          "id": "pta-1",
-          "title": "Orzechy nerkowca",
-          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
-          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
-          "ingredients": ["30 g orzechów nerkowca"],
+          "id": "pt-1",
+          "title": "Orzechy nerkowca (Alesto)",
+          "badges": [
+            {
+              "label": "Praca 6:30–8:00",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 180,
+            "b": 6.2,
+            "t": 14.3,
+            "w": 5.9
+          },
+          "ingredients": [
+            "30 g orzechów nerkowca Alesto (zgodnie z Fitatu)"
+          ],
           "steps": []
         },
         {
-          "id": "pta-2",
-          "title": "Sałatka Cezar Fit & Easy (gotowa ze sklepu)",
+          "id": "pt-kawa1",
+          "title": "Kawa w pracy (mleko Krasula 3,2%)",
           "badges": [
-            { "label": "Praca 10:00–11:30", "type": "" },
-            { "label": "Na zimno", "type": "cold" }
+            {
+              "label": "II Śniadanie · Kawa",
+              "type": ""
+            }
           ],
-          "macros": { "kcal": 215, "b": 11.7, "t": 13.1, "w": 11.2 },
+          "macros": {
+            "kcal": 150,
+            "b": 8.0,
+            "t": 8.0,
+            "w": 11.8
+          },
           "ingredients": [
-            "1 opakowanie Sałatki Cezar Fit & Easy (180 g) — cały zestaw z sosem, grzankami i serem"
+            "250 ml mleka Krasula 3,2% (zgodnie z Fitatu)"
+          ],
+          "steps": []
+        },
+        {
+          "id": "pt-2",
+          "title": "Sałatka Cezar (Fit & Easy)",
+          "badges": [
+            {
+              "label": "Lunch · Praca",
+              "type": ""
+            },
+            {
+              "label": "Na zimno",
+              "type": "cold"
+            }
+          ],
+          "macros": {
+            "kcal": 178,
+            "b": 10.0,
+            "t": 10.6,
+            "w": 8.0
+          },
+          "ingredients": [
+            "1 opakowanie Sałatki Cezar Fit & Easy (200 g) — zgodnie z Fitatu"
           ],
           "steps": [
             "Wymieszaj wszystkie składniki z opakowania przed jedzeniem."
-          ],
-          "tip": "Opcja lekka w pracy (tylko 215 kcal), więc po powrocie jesz większy obiad z ryżem i dodatkowo 100 g skyru waniliowego na kolację."
+          ]
         },
         {
-          "id": "pta-3",
-          "title": "Kurczak ziołowo-czosnkowy z ryżem basmati i surówką",
-          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
-          "macros": { "kcal": 695, "b": 52.4, "t": 19.7, "w": 77.8 },
+          "id": "pt-kawa2",
+          "title": "Kawa w domu (Łaciate bez laktozy 3,2%)",
+          "badges": [
+            {
+              "label": "Przekąska · Kawa",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 78,
+            "b": 4.2,
+            "t": 4.2,
+            "w": 6.1
+          },
           "ingredients": [
-            "200 g medalionów z fileta z kurczaka",
+            "130 g mleka Łaciate UHT bez laktozy 3,2% (zgodnie z Fitatu)"
+          ],
+          "steps": [],
+          "tip": "Po nerkowcach, sałatce i obu kawach masz 586 kcal (28,4 g B / 37,1 g T / 31,8 g W). Obiad i kolacja poniżej domykają dzień idealnie pod 1650 kcal!"
+        },
+        {
+          "id": "pt-3",
+          "title": "Kurczak ziołowo-czosnkowy z ryżem basmati i surówką",
+          "badges": [
+            {
+              "label": "Obiad potreningowy ⚡",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 719,
+            "b": 53.1,
+            "t": 20.2,
+            "w": 76.4
+          },
+          "ingredients": [
+            "200 g medalionów z fileta z kurczaka (Rzeźnik — zostaje 500 g w tacce)",
             "90 g ryżu basmati (waga sucha)",
             "16 g oliwy z oliwek (ok. 1,5 łyżki)",
             "Zioła prowansalskie, czosnek granulowany, słodka papryka, sól, pieprz",
-            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+            "Surówka: 50 g miksu sałat z rukolą, 100 g pomidora, 80 g ogórka, ocet/cytryna"
           ],
           "steps": [
             "Ugotuj 90 g ryżu basmati w osolonej wodzie.",
-            "Medaliony pokrój w paski, dopraw ziołami, czosnkiem, papryką, solą i pieprzem, a następnie usmaż na 16 g oliwy.",
+            "Medaliony pokrój w paski, dopraw ziołami, czosnkiem, papryką, solą i pieprzem, usmaż na 16 g oliwy.",
             "Podaj z ryżem i świeżą surówką."
           ]
         },
         {
-          "id": "pta-4",
-          "title": "Serek wiejski High Protein na słono + Skyr waniliowy",
-          "badges": [{ "label": "Kolacja + mini deser", "type": "" }],
-          "macros": { "kcal": 567, "b": 43.5, "t": 33.5, "w": 25.0 },
-          "ingredients": [
-            "200 g (cały kubeczek) serka wiejskiego High Protein Piątnica",
-            "20 g pestek dyni + 18 g oliwy z oliwek",
-            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz",
-            "Na deser: 100 g skyru waniliowego (z lodówki)"
-          ],
-          "steps": [
-            "Pokrój warzywa i wymieszaj z serkiem wiejskim, pestkami dyni, oliwą, szczypiorkiem i pieprzem.",
-            "Po kolacji zjedz 100 g skyru waniliowego z lodówki — idealnie domyka białko i węglowodany."
-          ],
-          "tip": "Jeśli kupisz klasyczny Grani zamiast Piątnicy High Protein, użyj 14 g oliwy zamiast 18 g."
-        }
-      ]
-    },
-    {
-      "id": "piatek-spaghetti",
-      "name": "Pt · Spaghetti",
-      "mode": "Piątek (Opcja B) · Spaghetti Come a Casa w pracy · 4 posiłki",
-      "totals": { "kcal": 1653, "b": 112, "t": 81, "w": 122 },
-      "meals": [
-        {
-          "id": "ptb-1",
-          "title": "Orzechy nerkowca",
-          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
-          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
-          "ingredients": ["30 g orzechów nerkowca"],
-          "steps": []
-        },
-        {
-          "id": "ptb-2",
-          "title": "Spaghetti Bolognese Come a Casa (gotowe ze sklepu)",
+          "id": "pt-4",
+          "title": "Łaciaty Protein+ Twarożek Grani na słono",
           "badges": [
-            { "label": "Praca 10:00–11:30", "type": "" },
-            { "label": "Na ciepło", "type": "postworkout" }
+            {
+              "label": "Kolacja",
+              "type": ""
+            }
           ],
-          "macros": { "kcal": 549, "b": 24.0, "t": 23.0, "w": 60.0 },
+          "macros": {
+            "kcal": 353,
+            "b": 31.9,
+            "t": 20.3,
+            "w": 10.0
+          },
           "ingredients": [
-            "1 opakowanie Spaghetti Bolognese Come a Casa (400 g)"
-          ],
-          "steps": [
-            "Podgrzej w mikrofalówce zgodnie z instrukcją na opakowaniu."
-          ],
-          "tip": "Spaghetti ma aż 60 g węglowodanów i 23 g tłuszczu, więc po powrocie dajemy mniejszą porcję ryżu (40 g), trochę mniej oliwy i pomijamy wieczorny skyr — makro zgadza się co do grama!"
-        },
-        {
-          "id": "ptb-3",
-          "title": "Kurczak ziołowo-czosnkowy z ryżem basmati (mniejsza porcja)",
-          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
-          "macros": { "kcal": 502, "b": 48.4, "t": 17.3, "w": 38.8 },
-          "ingredients": [
-            "200 g medalionów z fileta z kurczaka",
-            "40 g ryżu basmati (waga sucha)",
+            "200 g (cały kubeczek) Łaciaty Protein+ Twarożek Grani naturalny lekki (190 kcal, 30 g B)",
             "14 g oliwy z oliwek",
-            "Zioła prowansalskie, czosnek granulowany, słodka papryka, sól, pieprz",
-            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, sól, pieprz (ew. szczypiorek)"
           ],
           "steps": [
-            "Ugotuj 40 g ryżu basmati w osolonej wodzie.",
-            "Medaliony pokrój w paski, dopraw ziołami, czosnkiem, papryką, solą i pieprzem, a następnie usmaż na 14 g oliwy.",
-            "Podaj z ryżem i świeżą surówką."
-          ]
-        },
-        {
-          "id": "ptb-4",
-          "title": "Serek wiejski High Protein na słono z warzywami i pestkami",
-          "badges": [{ "label": "Kolacja", "type": "" }],
-          "macros": { "kcal": 432, "b": 33.9, "t": 27.5, "w": 14.5 },
-          "ingredients": [
-            "200 g (cały kubeczek) serka wiejskiego High Protein Piątnica",
-            "20 g pestek dyni + 12 g oliwy z oliwek",
-            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
+            "Pokrój warzywa i wymieszaj z twarożkiem Łaciaty Protein+, 14 g oliwy, solą i świeżo mielonym pieprzem."
           ],
-          "steps": [
-            "Pokrój warzywa i wymieszaj z serkiem wiejskim, pestkami dyni, oliwą, szczypiorkiem i pieprzem."
-          ],
-          "tip": "Bez skyru na deser — cały dzienny limit kcal i węgli jest już idealnie domknięty. Jeśli kupisz klasyczny Grani zamiast High Protein, użyj 8 g oliwy zamiast 12 g."
+          "tip": "Bez pestek dyni i bez skyru na deser — przez doliczone mleko do kawy sama kolacja z oliwą idealnie domyka makro i kcal!"
         }
       ]
     },
     {
       "id": "sobota",
       "name": "Sobota",
-      "mode": "Weekend · 3 konkretne posiłki",
-      "totals": { "kcal": 1679, "b": 112, "t": 79, "w": 124 },
+      "mode": "Weekend · 3 posiłki + kawa w domu",
+      "totals": {
+        "kcal": 1664,
+        "b": 113,
+        "t": 78,
+        "w": 118
+      },
       "meals": [
+        {
+          "id": "sob-kawa",
+          "title": "Kawa w domu (Łaciate bez laktozy 3,2%)",
+          "badges": [
+            {
+              "label": "Kawa",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 78,
+            "b": 4.2,
+            "t": 4.2,
+            "w": 6.1
+          },
+          "ingredients": [
+            "130 g mleka Łaciate UHT bez laktozy 3,2%"
+          ],
+          "steps": [],
+          "tip": "Jeśli wypijesz w sobotę drugą kawę z 130 g mleka, odejmij 5 g masła orzechowego i 5 g czekolady z kolacji."
+        },
         {
           "id": "sob-1",
           "title": "Jajecznica z awokado, chlebem i twarożkiem na słono",
-          "badges": [{ "label": "Śniadanie", "type": "" }],
-          "macros": { "kcal": 673, "b": 41.8, "t": 40.7, "w": 32.9 },
+          "badges": [
+            {
+              "label": "Śniadanie",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 666,
+            "b": 41.3,
+            "t": 40.4,
+            "w": 31.3
+          },
           "ingredients": [
             "2 jajka (110 g) + 10 g masła do smażenia",
-            "1/2 awokado (70 g) + 1 duża kromka chleba żytniego (45 g)",
-            "125 g (1/2 kostki) twarogu light Delikate z lodówki",
+            "1/2 awokado (70 g) + 1 kromka chleba żytniego (45 g)",
+            "125 g (1/2 kostki) twarogu light/chudego Delikate z lodówki",
             "10 g oliwy z oliwek + 50 g rzodkiewki + szczypiorek",
             "100 g pomidora, sól, pieprz"
           ],
@@ -314,34 +999,54 @@
         {
           "id": "sob-2",
           "title": "Kurczak curry ze złocistym ryżem",
-          "badges": [{ "label": "Obiad", "type": "postworkout" }],
-          "macros": { "kcal": 624, "b": 47.0, "t": 17.2, "w": 67.1 },
+          "badges": [
+            {
+              "label": "Obiad",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 685,
+            "b": 55.5,
+            "t": 19.0,
+            "w": 67.1
+          },
           "ingredients": [
-            "160 g medalionów z kurczaka",
-            "70 g ryżu basmati (waga sucha)",
-            "80 g jogurtu naturalnego 2% + 10 g musztardy",
-            "12 g oliwy z oliwek + curry, kurkuma, sól, pieprz",
-            "Surówka: 50 g miksu sałat, 100 g pomidora, 80 g ogórka, ocet/cytryna"
+            "200 g medalionów z kurczaka Rzeźnik (zostaje 300 g w tacce!)",
+            "75 g ryżu basmati (waga sucha)",
+            "60 g jogurtu naturalnego bez laktozy Zott Primo (1/3 kubeczka 180 g)",
+            "10 g musztardy Dijon (Kania) + 12 g oliwy z oliwek + curry, kurkuma, sól, pieprz",
+            "Surówka: 50 g miksu sałat z rukolą, 100 g pomidora, 80 g ogórka, ocet/cytryna"
           ],
           "steps": [
-            "Ugotuj ryż basmati z solą oraz szczyptą kurkumy i curry.",
-            "Medaliony pokrój w kostkę, dopraw curry, kurkumą, solą i pieprzem, usmaż na oliwie.",
-            "Zdejmij patelnię z ognia, odczekaj minutę i wymieszaj kurczaka z jogurtem naturalnym oraz musztardą.",
+            "Ugotuj 75 g ryżu basmati z solą oraz szczyptą kurkumy i curry.",
+            "Medaliony pokrój w kostkę, dopraw curry, kurkumą, solą i pieprzem, usmaż na 12 g oliwy.",
+            "Zdejmij patelnię z ognia, odczekaj minutę i wymieszaj kurczaka z 60 g jogurtu Zott Primo oraz 10 g musztardy Dijon.",
             "Podaj z ryżem i świeżą surówką."
           ]
         },
         {
           "id": "sob-3",
-          "title": "Deser ze Skyru waniliowego z masłem orzechowym i czekoladą",
-          "badges": [{ "label": "Kolacja", "type": "" }],
-          "macros": { "kcal": 381, "b": 23.2, "t": 20.7, "w": 23.5 },
+          "title": "Deser ze Skyru waniliowego z masłem orzechowym i Wedel 80%",
+          "badges": [
+            {
+              "label": "Kolacja",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 235,
+            "b": 12.1,
+            "t": 14.0,
+            "w": 13.2
+          },
           "ingredients": [
-            "150 g skyru waniliowego (z lodówki)",
-            "30 g masła orzechowego 100%",
-            "15 g gorzkiej czekolady 70% (2–3 kostki)"
+            "80 g skyru waniliowego (z lodówki)",
+            "10 g masła orzechowego Go On 100% Smooth",
+            "20 g czekolady E. Wedel 80% Mocno Gorzka"
           ],
           "steps": [
-            "Nałóż skyr do miseczki, polej masłem orzechowym i posyp posiekaną (lub rozpuszczoną) gorzką czekoladą."
+            "Nałóż skyr do miseczki, polej masłem orzechowym i posyp posiekaną gorzką czekoladą Wedel 80%."
           ]
         }
       ]
@@ -349,55 +1054,111 @@
     {
       "id": "niedziela",
       "name": "Niedziela",
-      "mode": "Weekend · 3 konkretne posiłki",
-      "totals": { "kcal": 1693, "b": 120, "t": 80, "w": 117 },
+      "mode": "Weekend · 3 posiłki + kawa w domu",
+      "totals": {
+        "kcal": 1674,
+        "b": 117,
+        "t": 78,
+        "w": 117
+      },
       "meals": [
         {
-          "id": "ndz-1",
-          "title": "Jajka na miękko z awokado, chlebem i twarożkiem na słono",
-          "badges": [{ "label": "Śniadanie", "type": "" }],
-          "macros": { "kcal": 663, "b": 42.9, "t": 34.8, "w": 42.0 },
+          "id": "ndz-kawa",
+          "title": "Kawa w domu (Łaciate bez laktozy 3,2%)",
+          "badges": [
+            {
+              "label": "Kawa",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 78,
+            "b": 4.2,
+            "t": 4.2,
+            "w": 6.1
+          },
           "ingredients": [
-            "2 jajka na miękko (110 g)",
-            "Druga połówka awokado (70 g) + 2 kromki chleba żytniego (65 g)",
-            "125 g (druga połowa kostki) twarogu light Delikate",
-            "12 g oliwy z oliwek + 50 g rzodkiewki + szczypiorek",
+            "130 g mleka Łaciate UHT bez laktozy 3,2%"
+          ],
+          "steps": [],
+          "tip": "Jeśli wypijesz drugą kawę z 130 g mleka, odejmij 4 g oliwy ze śniadania i 10 g chleba."
+        },
+        {
+          "id": "ndz-1",
+          "title": "Jajko na miękko z awokado, chlebem i twarożkiem na słono",
+          "badges": [
+            {
+              "label": "Śniadanie",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 628,
+            "b": 36.4,
+            "t": 31.3,
+            "w": 47.0
+          },
+          "ingredients": [
+            "1 jajko na miękko (55 g)",
+            "Druga połówka awokado (70 g) + 2 kromki chleba żytniego (80 g)",
+            "125 g (druga połowa kostki) twarogu light/chudego Delikate",
+            "14 g oliwy z oliwek + 50 g rzodkiewki + szczypiorek",
             "100 g pomidora, sól, pieprz"
           ],
           "steps": [
-            "Ugotuj jajka na miękko (ok. 5–6 min od wrzenia).",
-            "Wymieszaj resztę twarogu Delikate z oliwą, rzodkiewką, szczypiorkiem, solą i pieprzem.",
+            "Ugotuj jajko na miękko (ok. 5–6 min od wrzenia).",
+            "Wymieszaj resztę twarogu Delikate z 14 g oliwy, rzodkiewką, szczypiorkiem, solą i pieprzem.",
             "Podaj z pieczywem, awokado i pomidorem."
           ],
           "tip": "Kończysz całe opakowanie twarogu Delikate i całe awokado — zero resztek!"
         },
         {
           "id": "ndz-2",
-          "title": "Carbonara z kurczakiem",
-          "badges": [{ "label": "Obiad", "type": "postworkout" }],
-          "macros": { "kcal": 708, "b": 51.7, "t": 23.7, "w": 67.2 },
+          "title": "Carbonara z kurczakiem (spaghetti pełnoziarniste)",
+          "badges": [
+            {
+              "label": "Obiad",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 653,
+            "b": 49.9,
+            "t": 21.7,
+            "w": 57.7
+          },
           "ingredients": [
-            "120 g medalionów z kurczaka",
-            "90 g makaronu spaghetti (waga sucha)",
-            "1 jajko (55 g) + 25 g tartego sera żółtego (Gouda)",
-            "40 ml mleka 2% + 8 g oliwy z oliwek",
+            "120 g medalionów z kurczaka Rzeźnik",
+            "90 g makaronu Combino Pełnoziarniste Spaghetti (waga sucha)",
+            "1 jajko (55 g) + 10 g tartego sera żółtego (Gouda)",
+            "40 ml mleka Łaciate 3,2% bez laktozy + 8 g oliwy z oliwek",
             "Gałka muszkatołowa, sól, pieprz + kilka łyżek wody z makaronu"
           ],
           "steps": [
-            "Ugotuj makaron al dente, zostaw pół szklanki wody z gotowania.",
-            "Kurczaka pokrój drobno, dopraw solą, pieprzem i gałką, usmaż na oliwie.",
-            "W kubku roztrzep jajko z mlekiem, tartym serem, solą, pieprzem i gałką.",
+            "Ugotuj 90 g pełnoziarnistego spaghetti al dente, zostaw pół szklanki wody z gotowania.",
+            "Kurczaka pokrój drobno, dopraw solą, pieprzem i gałką, usmaż na 8 g oliwy.",
+            "W kubku roztrzep jajko z 40 ml mleka Łaciate, 10 g tartego sera, solą, pieprzem i gałką.",
             "Wrzuć makaron na patelnię do kurczaka, zmniejsz ogień do minimum, wlej masę jajeczną i szybko mieszaj, dolewając po trochu wody z makaronu aż sos będzie kremowy."
           ],
-          "tip": "Od razu usmaż pozostałe 120 g medalionów z tacki na jutrzejszą sałatkę do pracy!"
+          "tip": "WAŻNE (data 21.12): Od razu usmaż pozostałe 180 g medalionów z tacki (na suchej patelni lub w przyprawach) na jutrzejszą sałatkę do pracy — zużywasz całe 700 g kurczaka!"
         },
         {
           "id": "ndz-3",
           "title": "Mini Caprese",
-          "badges": [{ "label": "Kolacja", "type": "" }],
-          "macros": { "kcal": 322, "b": 25.1, "t": 21.6, "w": 7.7 },
+          "badges": [
+            {
+              "label": "Kolacja",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 315,
+            "b": 26.4,
+            "t": 20.9,
+            "w": 5.8
+          },
           "ingredients": [
-            "1 kulka mozzarelli light (125 g)",
+            "1 kulka mozzarelli light Delikate (125 g)",
             "150 g pomidorów",
             "10 g oliwy z oliwek (1 łyżka)",
             "Świeża bazylia, sól, świeżo mielony pieprz"
@@ -411,126 +1172,267 @@
     {
       "id": "poniedzialek",
       "name": "Poniedziałek",
-      "mode": "Praca 6–12 · Trening · 4 posiłki",
-      "totals": { "kcal": 1638, "b": 114, "t": 77, "w": 121 },
+      "mode": "Praca 6–12 · Trening · 4 posiłki + 2 kawy",
+      "totals": {
+        "kcal": 1664,
+        "b": 110,
+        "t": 80,
+        "w": 116
+      },
       "meals": [
         {
           "id": "pon-1",
-          "title": "Orzechy nerkowca",
-          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
-          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
-          "ingredients": ["30 g orzechów nerkowca"],
+          "title": "Orzechy nerkowca (Alesto)",
+          "badges": [
+            {
+              "label": "Praca 6:30–8:00",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 180,
+            "b": 6.2,
+            "t": 14.3,
+            "w": 5.9
+          },
+          "ingredients": [
+            "30 g orzechów nerkowca Alesto"
+          ],
+          "steps": []
+        },
+        {
+          "id": "pon-kawa",
+          "title": "Kawa w pracy + kawa w domu (mleko 3,2%)",
+          "badges": [
+            {
+              "label": "2 kawy dziennie",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 228,
+            "b": 12.2,
+            "t": 12.2,
+            "w": 17.9
+          },
+          "ingredients": [
+            "W pracy: 250 ml mleka Krasula 3,2% (150 kcal)",
+            "W domu: 130 g mleka Łaciate UHT bez laktozy 3,2% (78 kcal)"
+          ],
           "steps": []
         },
         {
           "id": "pon-2",
-          "title": "Sałatka z kurczakiem, fetą i pestkami dyni",
+          "title": "Sałatka z kurczakiem, Fetą Pilos i pestkami dyni",
           "badges": [
-            { "label": "Praca 10:00–11:30", "type": "" },
-            { "label": "Na zimno", "type": "cold" }
+            {
+              "label": "Praca 10:00–11:30",
+              "type": ""
+            },
+            {
+              "label": "Na zimno",
+              "type": "cold"
+            }
           ],
-          "macros": { "kcal": 580, "b": 45.8, "t": 37.5, "w": 13.9 },
+          "macros": {
+            "kcal": 537,
+            "b": 53.6,
+            "t": 29.5,
+            "w": 9.0
+          },
           "ingredients": [
-            "120 g medalionów z kurczaka (usmażonych w niedzielę — koniec tacki 400 g!)",
-            "75 g fety / Favity (1/2 kostki)",
-            "15 g pestek dyni + 12 g oliwy z oliwek",
-            "60 g miksu sałat, 100 g pomidora, 80 g ogórka, 50 g papryki"
+            "180 g medalionów z kurczaka Rzeźnik (usmażonych w niedzielę — KONIEC tacki 700 g!)",
+            "60 g Fety greckiej Pilos",
+            "5 g pestek dyni Alesto + 9 g oliwy z oliwek",
+            "60 g miksu sałat z rukolą (koniec paczki 160 g!), 100 g pomidora, 80 g ogórka, 50 g papryki"
           ],
           "steps": [
             "Spakuj do pudełka sałatę, pokrojone warzywa, kurczaka, fetę i pestki dyni.",
-            "Oliwę z przyprawami wlej bezpośrednio przed jedzeniem."
+            "9 g oliwy z przyprawami wlej bezpośrednio przed jedzeniem."
           ]
         },
         {
           "id": "pon-3",
           "title": "Makaron penne z indykiem mielonym i pomidorami",
-          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
-          "macros": { "kcal": 652, "b": 43.4, "t": 16.1, "w": 80.9 },
+          "badges": [
+            {
+              "label": "Obiad potreningowy ⚡",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 607,
+            "b": 35.9,
+            "t": 15.2,
+            "w": 78.5
+          },
           "ingredients": [
-            "1/3 gotowego sosu z 400 g indyka mielonego (~135 g mięsa, 170 g passaty, 50 g papryki, 5 g oliwy)",
-            "90 g makaronu penne (waga sucha)",
-            "60 g jogurtu naturalnego 2%",
+            "1/4 gotowego sosu z 400 g indyka mielonego (100 g mięsa, 125 g passaty, 40 g papryki, 4 g oliwy)",
+            "95 g makaronu penne (waga sucha)",
+            "60 g jogurtu naturalnego Zott Primo bez laktozy",
             "Oregano, bazylia, słodka papryka, sól, pieprz"
           ],
           "steps": [
-            "SOS NA 3 PORCJE: na 15 g oliwy podsmaż całe 400 g indyka mielonego z przyprawami i 150 g pokrojonej papryki, zalej całą passatą (500 g) i duś 10 min.",
-            "Podziel sos na 3 równe porcje (1 na dziś, 2 na jutro, 3 do lodówki/zamrażarki na środę).",
-            "Ugotuj 90 g penne, wymieszaj z 1 porcją sosu i na wyłączonym palniku wmieszaj 60 g jogurtu naturalnego."
+            "SOS NA 4 PORCJE: na 16 g oliwy podsmaż całe 400 g indyka mielonego z przyprawami i resztą papryki (~160 g), zalej całą passatą (500 g) i duś 10 min.",
+            "Podziel sos na 4 równe porcje (Pon, Wt, oraz 2 porcje do lodówki/zamrażarki na Śr–Czw).",
+            "Ugotuj 95 g penne, wymieszaj z 1 porcją sosu i na wyłączonym palniku wmieszaj 60 g jogurtu Zott Primo."
           ],
-          "tip": "Gotujesz raz, a we wtorek i środę masz obiad gotowy w 5 minut!"
+          "tip": "Podział sosu na 4 porcje (po 100 g indyka) idealnie spina białko i tłuszcz razem z dwiema kawami z mlekiem!"
         },
         {
           "id": "pon-4",
-          "title": "Skyr waniliowy z masłem orzechowym",
-          "badges": [{ "label": "Mini kolacja", "type": "" }],
-          "macros": { "kcal": 237, "b": 19.4, "t": 9.9, "w": 17.1 },
-          "ingredients": [
-            "150 g skyru waniliowego (z lodówki)",
-            "20 g masła orzechowego 100%"
+          "title": "Mini kolacja: Czekolada E. Wedel 80% Mocno Gorzka",
+          "badges": [
+            {
+              "label": "Mini kolacja",
+              "type": ""
+            }
           ],
-          "steps": ["Wymieszaj skyr z masłem orzechowym (ew. szczypta cynamonu)."]
+          "macros": {
+            "kcal": 112,
+            "b": 2.0,
+            "t": 9.0,
+            "w": 4.2
+          },
+          "ingredients": [
+            "20 g czekolady E. Wedel 80% Mocno Gorzka (ok. 3 kostki)"
+          ],
+          "steps": [
+            "Zjedz na spokojnie wieczorem — białko jest już idealnie domknięte (110 g), a czekolada dopełnia tłuszcze i kcal!"
+          ]
         }
       ]
     },
     {
       "id": "wtorek",
       "name": "Wtorek",
-      "mode": "Praca 6–12 · Trening · 4 posiłki",
-      "totals": { "kcal": 1644, "b": 110, "t": 80, "w": 121 },
+      "mode": "Praca 6–12 · Trening · 4 posiłki + 2 kawy",
+      "totals": {
+        "kcal": 1646,
+        "b": 108,
+        "t": 78,
+        "w": 122
+      },
       "meals": [
         {
           "id": "wt-1",
-          "title": "Orzechy nerkowca",
-          "badges": [{ "label": "Praca 6:30–8:00", "type": "" }],
-          "macros": { "kcal": 170, "b": 5.4, "t": 13.2, "w": 9.0 },
-          "ingredients": ["30 g orzechów nerkowca"],
+          "title": "Orzechy nerkowca (Alesto)",
+          "badges": [
+            {
+              "label": "Praca 6:30–8:00",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 180,
+            "b": 6.2,
+            "t": 14.3,
+            "w": 5.9
+          },
+          "ingredients": [
+            "30 g orzechów nerkowca Alesto"
+          ],
+          "steps": []
+        },
+        {
+          "id": "wt-kawa",
+          "title": "Kawa w pracy + kawa w domu (mleko 3,2%)",
+          "badges": [
+            {
+              "label": "2 kawy dziennie",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 228,
+            "b": 12.2,
+            "t": 12.2,
+            "w": 17.9
+          },
+          "ingredients": [
+            "W pracy: 250 ml mleka Krasula 3,2% (150 kcal)",
+            "W domu: 130 g mleka Łaciate UHT bez laktozy 3,2% (78 kcal)"
+          ],
           "steps": []
         },
         {
           "id": "wt-2",
-          "title": "Serek wiejski Grani na słono z fetą i pestkami dyni",
+          "title": "Serek wiejski Grani na słono z Fetą Pilos i pestkami",
           "badges": [
-            { "label": "Praca 10:00–11:30", "type": "" },
-            { "label": "Na zimno", "type": "cold" }
+            {
+              "label": "Praca 10:00–11:30",
+              "type": ""
+            },
+            {
+              "label": "Na zimno",
+              "type": "cold"
+            }
           ],
-          "macros": { "kcal": 592, "b": 40.4, "t": 41.7, "w": 15.4 },
+          "macros": {
+            "kcal": 476,
+            "b": 37.8,
+            "t": 30.8,
+            "w": 10.5
+          },
           "ingredients": [
-            "200 g (cały kubeczek) serka wiejskiego Grani / Piątnica",
-            "75 g fety / Favity (druga połówka kostki — koniec!)",
-            "15 g pestek dyni + 8 g oliwy z oliwek",
+            "200 g (cały kubeczek) klasycznego serka wiejskiego Grani / Piątnica",
+            "65 g Fety greckiej Pilos (75 g z kostki zostaje na Środę)",
+            "10 g pestek dyni Alesto",
             "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
           ],
           "steps": [
-            "Pokrój warzywa i fetę w kostkę, wymieszaj z serkiem wiejskim, pestkami dyni i oliwą.",
+            "Pokrój warzywa i fetę w kostkę, wymieszaj z serkiem wiejskim i pestkami dyni (bez dodatkowej oliwy — Feta Pilos ma 24,6% tłuszczu).",
             "Dopraw świeżo mielonym pieprzem i szczypiorkiem."
           ],
-          "tip": "Jeśli weźmiesz Piątnicę High Protein zamiast klasycznego Grani, dodaj +4 g oliwy."
+          "tip": "Jeśli w poniedziałek kupisz Łaciaty Protein+ Grani zamiast klasycznego, dodaj +4 g oliwy."
         },
         {
           "id": "wt-3",
           "title": "Makaron penne z indykiem mielonym i pomidorami",
-          "badges": [{ "label": "Obiad potreningowy ⚡", "type": "postworkout" }],
-          "macros": { "kcal": 634, "b": 42.8, "t": 16.1, "w": 77.3 },
+          "badges": [
+            {
+              "label": "Obiad potreningowy ⚡",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 572,
+            "b": 34.7,
+            "t": 15.0,
+            "w": 71.3
+          },
           "ingredients": [
-            "2. porcja gotowego sosu z indykiem z poniedziałku",
+            "2. porcja (1/4) gotowego sosu z indykiem z poniedziałku",
             "85 g makaronu penne (waga sucha)",
-            "60 g jogurtu naturalnego 2% (kończysz kubeczek!)"
+            "60 g jogurtu naturalnego Zott Primo bez laktozy (KONIEC kubeczka 180 g!)"
           ],
           "steps": [
             "Ugotuj 85 g makaronu penne.",
-            "Podgrzej gotowy sos z poniedziałku, wymieszaj z makaronem i po zdjęciu z ognia dodaj 60 g jogurtu naturalnego."
+            "Podgrzej gotowy sos z poniedziałku, wymieszaj z makaronem i po zdjęciu z ognia dodaj ostatnie 60 g jogurtu Zott Primo."
           ]
         },
         {
           "id": "wt-4",
-          "title": "Skyr waniliowy z masłem orzechowym",
-          "badges": [{ "label": "Mini kolacja", "type": "" }],
-          "macros": { "kcal": 248, "b": 21.8, "t": 9.0, "w": 19.6 },
-          "ingredients": [
-            "180 g skyru waniliowego (z lodówki)",
-            "18 g masła orzechowego 100%"
+          "title": "Skyr waniliowy z masłem orzechowym Go On",
+          "badges": [
+            {
+              "label": "Mini kolacja",
+              "type": ""
+            }
           ],
-          "steps": ["Wymieszaj skyr z masłem orzechowym."]
+          "macros": {
+            "kcal": 191,
+            "b": 17.2,
+            "t": 6.1,
+            "w": 16.1
+          },
+          "ingredients": [
+            "150 g skyru waniliowego (z lodówki)",
+            "12 g masła orzechowego Go On 100% Smooth"
+          ],
+          "steps": [
+            "Wymieszaj skyr z masłem orzechowym (ew. szczypta cynamonu)."
+          ]
         }
       ]
     }
