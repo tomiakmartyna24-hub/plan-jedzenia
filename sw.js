@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plan-jedzenia-v6';
+const CACHE_NAME = 'plan-jedzenia-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './app.js',
   './plan.json',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
