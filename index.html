@@ -142,11 +142,21 @@
 
       <!-- TAB 4: TRACKER -->
       <section id="tab-tracker" class="tab-panel" aria-label="Tracker dzienny" hidden>
+        <!-- WYBÓR DNIA -->
+        <div class="surface-card tracker-date-bar">
+          <button type="button" id="tracker-prev-day" class="date-nav-btn" aria-label="Poprzedni dzień">‹</button>
+          <div class="tracker-date-center">
+            <strong id="tracker-date-label">Dziś</strong>
+            <button type="button" id="tracker-today-btn" class="text-btn compact-today-btn" hidden>Wróć do dziś</button>
+          </div>
+          <button type="button" id="tracker-next-day" class="date-nav-btn" aria-label="Następny dzień">›</button>
+        </div>
+
         <!-- KROKI: ZEGAREK + BIEŻNIA 163 CM -->
-        <div class="surface-card">
+        <div class="surface-card" id="steps-card">
           <div class="card-head">
             <div>
-              <h2>Kroki dziś</h2>
+              <h2 id="steps-card-title">Kroki dziś</h2>
               <p class="muted-meta">Zegarek + Bieżnia · kalibracja: 100 kr. @ 2 km/h = 1:28</p>
             </div>
             <div class="big-stat" id="steps-total-value">0</div>
@@ -191,11 +201,28 @@
           </div>
         </div>
 
+        <!-- HISTORIA KROKÓW DO RAPORTÓW -->
+        <div class="surface-card">
+          <div class="card-head">
+            <div>
+              <h2>Historia kroków</h2>
+              <p class="muted-meta">Kliknij dowolny dzień, aby go podejrzeć lub uzupełnić</p>
+            </div>
+          </div>
+          <div class="steps-summary-strip" id="steps-summary-strip"></div>
+          <div id="steps-history-list" class="steps-history-list"></div>
+          <div class="tracker-actions">
+            <button type="button" id="copy-steps-report-btn" class="action-pill accent">Kopiuj raport 7 dni</button>
+            <button type="button" id="toggle-all-steps-btn" class="action-pill" hidden>Pokaż starsze dni</button>
+          </div>
+          <p id="steps-report-status" class="save-status" aria-live="polite"></p>
+        </div>
+
         <!-- WODA -->
         <div class="surface-card">
           <div class="card-head">
             <div>
-              <h2>Woda dziś</h2>
+              <h2 id="water-card-title">Woda dziś</h2>
               <p class="muted-meta">Cel: <strong id="water-goal-label">2,5 L</strong></p>
             </div>
             <div class="big-stat stat-water" id="water-value">0,00 L</div>
@@ -229,6 +256,18 @@
             <button type="button" class="action-pill accent" data-cardio="60">+60 min</button>
           </div>
           <button type="button" id="reset-cardio-btn" class="text-btn">Wyzeruj tydzień cardio</button>
+        </div>
+
+        <!-- KOPIA ZAPASOWA -->
+        <div class="surface-card">
+          <h2>Kopia zapasowa danych</h2>
+          <p class="muted-meta">Zapisz plik kopii (np. w iCloud / Pliki), aby nigdy nie stracić historii kroków ani treningów.</p>
+          <div class="tracker-actions">
+            <button type="button" id="backup-export-btn" class="action-pill accent">Pobierz kopię (.json)</button>
+            <button type="button" id="backup-import-btn" class="action-pill">Przywróć z pliku</button>
+            <input type="file" id="backup-import-file" accept=".json,application/json" hidden />
+          </div>
+          <p id="backup-status" class="save-status" aria-live="polite"></p>
         </div>
 
         <!-- ZAŁOŻENIA -->

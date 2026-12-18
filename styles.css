@@ -566,6 +566,106 @@ details[open] > summary::before { rotate: 0deg; }
 .feed-row-val { display: flex; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
 
 /* TRACKER & TREADMILL */
+.tracker-date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+}
+.date-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.date-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.tracker-date-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+.tracker-date-center strong {
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.compact-today-btn {
+  margin-top: 0;
+  padding: 0;
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.steps-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.steps-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+.steps-history-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.steps-history-row.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.steps-history-row.is-empty {
+  opacity: 0.6;
+}
+.steps-history-left {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.steps-history-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.steps-history-meta {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.steps-history-total {
+  font-size: 0.94rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .steps-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.85rem; }
 .inset-box { background: var(--surface-2); border-radius: 14px; padding: 0.6rem 0.75rem; }
 .inset-box label, .inset-box span { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.25rem; }

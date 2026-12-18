@@ -1003,7 +1003,36 @@ document.getElementById('save-workout-btn').addEventListener('click', () => {
   setTimeout(() => { statusEl.textContent = ''; }, 4000);
 });
 
-/* ---------- TAB 4: TRACKER (STEPS + EXACT TREADMILL CALIBRATION + WATER + CARDIO) ---------- */
+/* ---------- TAB 4: TRACKER (STEPS + EXACT TREADMILL CALIBRATION + WATER + CARDIO + HISTORY + BACKUP) ---------- */
+let selectedTrackerDate = todayKey();
+let showAllStepsHistory = false;
+
+const PL_WEEKDAYS_SHORT = ['Nd', 'Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb'];
+
+function parseDateKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0);
+}
+
+function shiftDateKey(key, deltaDays) {
+  const d = parseDateKey(key);
+  d.setDate(d.getDate() + deltaDays);
+  return dateKeyFromDate(d);
+}
+
+function formatShortDatePl(key) {
+  const d = parseDateKey(key);
+  const wd = PL_WEEKDAYS_SHORT[d.getDay()];
+  return `${wd}, ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function formatTrackerDateLabel(key) {
+  const tKey = todayKey();
+  if (key === tKey) return `Dziś · ${formatShortDatePl(key)}`;
+  if (key === shiftDateKey(tKey, -1)) return `Wczoraj · ${formatShortDatePl(key)}`;
+  return formatShortDatePl(key);
+}
+
 function calcTreadmillSteps(minutes, speedKmh) {
   // Exact personal calibration: 100 steps at 2.0 km/h = 1:28 (88 s) -> L_ref = 0.48889 m
   // Biomechanical gait scaling with speed: L(v) = L_ref * (v / 2.0)^0.42
@@ -1013,19 +1042,126 @@ function calcTreadmillSteps(minutes, speedKmh) {
   return Math.round(distanceM / stepM);
 }
 
+function getDayStepsSummary(key, watchStore, tmStore, waterStore) {
+  const watch = Number(watchStore[key] || 0);
+  const segments = tmStore[key] || [];
+  const tm = segments.reduce((acc, s) => acc + Number(s.steps || 0), 0);
+  const tmMin = segments.reduce((acc, s) => acc + Number(s.minutes || 0), 0);
+  const waterMl = Number(waterStore[key] || 0);
+  return { key, watch, tm, tmMin, total: watch + tm, waterMl };
+}
+
+function renderStepsHistory(watchStore, tmStore, waterStore) {
+  const tKey = todayKey();
+
+  // Last 7 days stats (inclusive of today)
+  const last7 = [];
+  for (let i = 0; i < 7; i += 1) {
+    last7.push(getDayStepsSummary(shiftDateKey(tKey, -i), watchStore, tmStore, waterStore));
+  }
+  const sum7 = last7.reduce((acc, d) => acc + d.total, 0);
+  const filled7 = last7.filter((d) => d.total > 0);
+  const avg7 = filled7.length > 0 ? Math.round(sum7 / filled7.length) : 0;
+
+  const summaryEl = document.getElementById('steps-summary-strip');
+  if (summaryEl) {
+    summaryEl.innerHTML = `
+      <div class="target-item">
+        <span>Średnia (ostatnie 7 dni${filled7.length ? ` · ${filled7.length} dn.` : ''})</span>
+        <strong>${formatNum(avg7)} kr.</strong>
+      </div>
+      <div class="target-item">
+        <span>Suma (ostatnie 7 dni)</span>
+        <strong>${formatNum(sum7)} kr.</strong>
+      </div>
+    `;
+  }
+
+  // Build list of dates: last 14 days + any older dates with data
+  const recentSet = new Set();
+  const recentKeys = [];
+  for (let i = 0; i < 14; i += 1) {
+    const k = shiftDateKey(tKey, -i);
+    recentSet.add(k);
+    recentKeys.push(k);
+  }
+
+  const olderKeys = Array.from(
+    new Set([...Object.keys(watchStore), ...Object.keys(tmStore), ...Object.keys(waterStore)])
+  )
+    .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && !recentSet.has(k) && k <= tKey)
+    .filter((k) => {
+      const s = getDayStepsSummary(k, watchStore, tmStore, waterStore);
+      return s.total > 0 || s.waterMl > 0;
+    })
+    .sort()
+    .reverse();
+
+  const toggleBtn = document.getElementById('toggle-all-steps-btn');
+  if (toggleBtn) {
+    toggleBtn.hidden = olderKeys.length === 0;
+    toggleBtn.textContent = showAllStepsHistory
+      ? 'Ukryj starsze dni'
+      : `Pokaż starsze dni (+${olderKeys.length})`;
+  }
+
+  const keysToRender = showAllStepsHistory ? [...recentKeys, ...olderKeys] : recentKeys;
+  const listEl = document.getElementById('steps-history-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = keysToRender
+    .map((k) => {
+      const s = getDayStepsSummary(k, watchStore, tmStore, waterStore);
+      const isSelected = k === selectedTrackerDate;
+      const isEmpty = s.total === 0 && s.waterMl === 0;
+      const parts = [];
+      if (s.watch > 0) parts.push(`zeg. ${formatNum(s.watch)}`);
+      if (s.tm > 0) parts.push(`bież. ${formatNum(s.tm)}`);
+      if (s.waterMl > 0) parts.push(`woda ${(s.waterMl / 1000).toFixed(1).replace('.', ',')} L`);
+      const meta = parts.length ? parts.join(' · ') : 'Brak wpisu — kliknij, aby uzupełnić';
+      const label = k === tKey ? `Dziś · ${formatShortDatePl(k)}` : formatShortDatePl(k);
+
+      return `
+        <button type="button" class="steps-history-row${isSelected ? ' is-selected' : ''}${isEmpty ? ' is-empty' : ''}" data-select-date="${escapeHTML(k)}">
+          <div class="steps-history-left">
+            <span class="steps-history-date">${escapeHTML(label)}</span>
+            <span class="steps-history-meta">${escapeHTML(meta)}</span>
+          </div>
+          <span class="steps-history-total">${s.total > 0 ? `${formatNum(s.total)} kr.` : '—'}</span>
+        </button>
+      `;
+    })
+    .join('');
+}
+
 function renderTrackerTab() {
   const targets = (planData && planData.targets) || { phase: 'MINICUT', kcal: 1650, b: 110, t: 80, w: 120, waterMl: 2500, cardioMinGoal: 150, cardioLabel: '2–2,5 h (120–150 min)' };
   const tKey = todayKey();
+  if (selectedTrackerDate > tKey) selectedTrackerDate = tKey;
+  const activeKey = selectedTrackerDate;
+  const isToday = activeKey === tKey;
+
+  const dateLabelEl = document.getElementById('tracker-date-label');
+  if (dateLabelEl) dateLabelEl.textContent = formatTrackerDateLabel(activeKey);
+  const nextBtn = document.getElementById('tracker-next-day');
+  if (nextBtn) nextBtn.disabled = isToday;
+  const todayBtn = document.getElementById('tracker-today-btn');
+  if (todayBtn) todayBtn.hidden = isToday;
+
+  const stepsTitleEl = document.getElementById('steps-card-title');
+  if (stepsTitleEl) stepsTitleEl.textContent = isToday ? 'Kroki dziś' : `Kroki · ${formatShortDatePl(activeKey)}`;
+  const waterTitleEl = document.getElementById('water-card-title');
+  if (waterTitleEl) waterTitleEl.textContent = isToday ? 'Woda dziś' : `Woda · ${formatShortDatePl(activeKey)}`;
 
   const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
-  const watchSteps = Number(watchStore[tKey] || 0);
+  const watchSteps = Number(watchStore[activeKey] || 0);
   const watchInput = document.getElementById('watch-steps-input');
   if (document.activeElement !== watchInput) {
     watchInput.value = watchSteps > 0 ? String(watchSteps) : '';
   }
 
   const tmStore = loadJSON(STORAGE_KEYS.treadmill, {});
-  const segments = tmStore[tKey] || [];
+  const segments = tmStore[activeKey] || [];
   const tmSteps = segments.reduce((acc, s) => acc + s.steps, 0);
 
   document.getElementById('treadmill-steps-value').textContent = formatNum(tmSteps);
@@ -1045,11 +1181,13 @@ function renderTrackerTab() {
     .join('');
 
   const waterStore = loadJSON(STORAGE_KEYS.water, {});
-  const waterMl = waterStore[tKey] || 0;
+  const waterMl = waterStore[activeKey] || 0;
   const waterGoal = targets.waterMl || 2500;
   document.getElementById('water-goal-label').textContent = `${(waterGoal / 1000).toFixed(1).replace('.', ',')} L`;
   document.getElementById('water-value').textContent = `${(waterMl / 1000).toFixed(2).replace('.', ',')} L`;
   document.getElementById('water-bar').style.width = `${Math.min(100, Math.round((waterMl / waterGoal) * 100))}%`;
+
+  renderStepsHistory(watchStore, tmStore, waterStore);
 
   const cardioMin = loadJSON(STORAGE_KEYS.cardio, 0);
   const cardioGoal = targets.cardioMinGoal || 150;
@@ -1071,13 +1209,102 @@ function renderTrackerTab() {
 function handleWatchStepsSave(e) {
   const val = Math.max(0, parseInt(e.target.value, 10) || 0);
   const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
-  watchStore[todayKey()] = val;
+  watchStore[selectedTrackerDate] = val;
   saveJSON(STORAGE_KEYS.watchSteps, watchStore);
   renderTrackerTab();
 }
 
 document.getElementById('watch-steps-input').addEventListener('input', handleWatchStepsSave);
 document.getElementById('watch-steps-input').addEventListener('change', handleWatchStepsSave);
+
+document.getElementById('tracker-prev-day').addEventListener('click', () => {
+  selectedTrackerDate = shiftDateKey(selectedTrackerDate, -1);
+  renderTrackerTab();
+});
+
+document.getElementById('tracker-next-day').addEventListener('click', () => {
+  const next = shiftDateKey(selectedTrackerDate, 1);
+  if (next <= todayKey()) {
+    selectedTrackerDate = next;
+    renderTrackerTab();
+  }
+});
+
+document.getElementById('tracker-today-btn').addEventListener('click', () => {
+  selectedTrackerDate = todayKey();
+  renderTrackerTab();
+});
+
+document.getElementById('toggle-all-steps-btn').addEventListener('click', () => {
+  showAllStepsHistory = !showAllStepsHistory;
+  renderTrackerTab();
+});
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback below
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+document.getElementById('copy-steps-report-btn').addEventListener('click', async () => {
+  const tKey = todayKey();
+  const watchStore = loadJSON(STORAGE_KEYS.watchSteps, {});
+  const tmStore = loadJSON(STORAGE_KEYS.treadmill, {});
+  const waterStore = loadJSON(STORAGE_KEYS.water, {});
+  const cardioMin = loadJSON(STORAGE_KEYS.cardio, 0);
+
+  const days = [];
+  for (let i = 6; i >= 0; i -= 1) {
+    days.push(getDayStepsSummary(shiftDateKey(tKey, -i), watchStore, tmStore, waterStore));
+  }
+  const filled = days.filter((d) => d.total > 0);
+  const sum = days.reduce((acc, d) => acc + d.total, 0);
+  const avg = filled.length > 0 ? Math.round(sum / filled.length) : 0;
+
+  const lines = [
+    `Raport kroków (${formatShortDatePl(days[0].key)} – ${formatShortDatePl(days[6].key)}):`,
+    ...days.map((d) => {
+      const detail = d.total > 0
+        ? `${formatNum(d.total)} kr. (zegarek ${formatNum(d.watch)} + bieżnia ${formatNum(d.tm)})`
+        : 'brak wpisu';
+      const waterPart = d.waterMl > 0 ? ` | woda ${(d.waterMl / 1000).toFixed(1).replace('.', ',')} L` : '';
+      return `• ${formatShortDatePl(d.key)}: ${detail}${waterPart}`;
+    }),
+    `Średnia kroków (${filled.length} wpisanych dni): ${formatNum(avg)} kr./dzień`,
+    `Cardio w tygodniu: ${cardioMin} min`
+  ];
+
+  const ok = await copyTextToClipboard(lines.join('\n'));
+  const statusEl = document.getElementById('steps-report-status');
+  if (statusEl) {
+    statusEl.textContent = ok
+      ? 'Skopiowano raport 7 dni do schowka!'
+      : 'Nie udało się skopiować — spróbuj ponownie.';
+    setTimeout(() => {
+      if (statusEl.textContent) statusEl.textContent = '';
+    }, 3500);
+  }
+});
 
 document.getElementById('tm-add-btn').addEventListener('click', () => {
   const minutes = Math.max(1, parseInt(document.getElementById('tm-minutes').value, 10) || 0);
@@ -1086,12 +1313,12 @@ document.getElementById('tm-add-btn').addEventListener('click', () => {
 
   const steps = calcTreadmillSteps(minutes, speed);
   const syncCardio = document.getElementById('tm-sync-cardio').checked;
-  const tKey = todayKey();
+  const activeKey = selectedTrackerDate;
 
   const tmStore = loadJSON(STORAGE_KEYS.treadmill, {});
-  const list = tmStore[tKey] || [];
+  const list = tmStore[activeKey] || [];
   list.push({ id: `tm-${Date.now()}`, minutes, speed, steps, syncedCardio: syncCardio });
-  tmStore[tKey] = list;
+  tmStore[activeKey] = list;
   saveJSON(STORAGE_KEYS.treadmill, tmStore);
 
   if (syncCardio) {
@@ -1103,6 +1330,15 @@ document.getElementById('tm-add-btn').addEventListener('click', () => {
 });
 
 document.getElementById('tab-tracker').addEventListener('click', (e) => {
+  const dateRow = e.target.closest('button[data-select-date]');
+  if (dateRow) {
+    selectedTrackerDate = dateRow.dataset.selectDate;
+    renderTrackerTab();
+    const card = document.getElementById('steps-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
   const presetBtn = e.target.closest('button[data-speed]');
   if (presetBtn) {
     document.getElementById('tm-speed').value = presetBtn.dataset.speed;
@@ -1111,11 +1347,11 @@ document.getElementById('tab-tracker').addEventListener('click', (e) => {
 
   const delTmBtn = e.target.closest('button[data-del-tm]');
   if (delTmBtn) {
-    const tKey = todayKey();
+    const activeKey = selectedTrackerDate;
     const tmStore = loadJSON(STORAGE_KEYS.treadmill, {});
-    const list = tmStore[tKey] || [];
+    const list = tmStore[activeKey] || [];
     const target = list.find((s) => s.id === delTmBtn.dataset.delTm);
-    tmStore[tKey] = list.filter((s) => s.id !== delTmBtn.dataset.delTm);
+    tmStore[activeKey] = list.filter((s) => s.id !== delTmBtn.dataset.delTm);
     saveJSON(STORAGE_KEYS.treadmill, tmStore);
     if (target && target.syncedCardio) {
       const curCardio = loadJSON(STORAGE_KEYS.cardio, 0);
@@ -1129,8 +1365,8 @@ document.getElementById('tab-tracker').addEventListener('click', (e) => {
   if (wBtn) {
     const delta = Number(wBtn.dataset.water);
     const waterStore = loadJSON(STORAGE_KEYS.water, {});
-    const tKey = todayKey();
-    waterStore[tKey] = Math.max(0, (waterStore[tKey] || 0) + delta);
+    const activeKey = selectedTrackerDate;
+    waterStore[activeKey] = Math.max(0, (waterStore[activeKey] || 0) + delta);
     saveJSON(STORAGE_KEYS.water, waterStore);
     renderTrackerTab();
     return;
@@ -1143,6 +1379,95 @@ document.getElementById('tab-tracker').addEventListener('click', (e) => {
     saveJSON(STORAGE_KEYS.cardio, Math.max(0, cur + delta));
     renderTrackerTab();
   }
+});
+
+/* ---------- BACKUP EXPORT / IMPORT ---------- */
+const BACKUP_KEYS = [
+  STORAGE_KEYS.eaten,
+  STORAGE_KEYS.shopChecked,
+  STORAGE_KEYS.shopCustom,
+  STORAGE_KEYS.hideChecked,
+  STORAGE_KEYS.water,
+  STORAGE_KEYS.cardio,
+  STORAGE_KEYS.watchSteps,
+  STORAGE_KEYS.treadmill,
+  STORAGE_KEYS.workouts,
+  STORAGE_KEYS.workoutHistory
+];
+
+document.getElementById('backup-export-btn').addEventListener('click', () => {
+  const payload = {
+    app: 'plan-jedzenia',
+    exportedAt: new Date().toISOString(),
+    data: {}
+  };
+  BACKUP_KEYS.forEach((key) => {
+    const raw = localStorage.getItem(key);
+    if (raw !== null) {
+      try {
+        payload.data[key] = JSON.parse(raw);
+      } catch {
+        payload.data[key] = raw;
+      }
+    }
+  });
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `plan-jedzenia-kopia-${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  const statusEl = document.getElementById('backup-status');
+  if (statusEl) {
+    statusEl.textContent = `Pobrano kopię zapasową (${todayKey()}).`;
+  }
+});
+
+document.getElementById('backup-import-btn').addEventListener('click', () => {
+  document.getElementById('backup-import-file').click();
+});
+
+document.getElementById('backup-import-file').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const statusEl = document.getElementById('backup-status');
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      const dataObj = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+      if (!dataObj || typeof dataObj !== 'object') throw new Error('invalid');
+
+      let restoredCount = 0;
+      BACKUP_KEYS.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(dataObj, key)) {
+          const val = dataObj[key];
+          localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
+          restoredCount += 1;
+        }
+      });
+
+      if (restoredCount === 0) throw new Error('empty');
+      renderMealsTab();
+      renderShoppingTab();
+      renderWorkoutTab();
+      renderTrackerTab();
+      if (statusEl) {
+        statusEl.textContent = `Przywrócono dane z kopii (${restoredCount} sekcji).`;
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.textContent = 'Nieprawidłowy plik kopii zapasowej.';
+      }
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
 });
 
 document.getElementById('reset-cardio-btn').addEventListener('click', () => {
