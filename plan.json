@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-19-v6 (Piątek–Wtorek · kawa + dokładne makro)",
+  "version": "2026-12-19-v7 (Piątek–Środa · do Świąt)",
   "title": "Plan Jedzenia",
-  "subtitle": "Piątek – Wtorek · 1650 kcal MINICUT",
+  "subtitle": "Piątek – Środa · 1650 kcal MINICUT",
   "workouts": [
     {
       "id": "dol-1",
@@ -531,10 +531,10 @@
   "inFridge": [
     "Medaliony z kurczaka Rzeźnik 700 g (ważne do poniedziałku 21.12 — zużywasz całe 700 g: Pt 200 g + Sob 200 g + Ndz 120 g + Pon 180 g)",
     "Twaróg light Delikate 250 g (zużywasz cały w weekend: 125 g Sob + 125 g Ndz)",
-    "Zott Primo jogurt bez laktozy 180 g (zużywasz cały: 60 g Sob + 60 g Pon + 60 g Wt)",
-    "Pilos Feta grecka 200 g (zużywasz 125 g w Pon/Wt, 75 g zostaje na Środę)",
+    "Zott Primo jogurt bez laktozy 180 g (zużywasz cały do Środy: 60 g Sob + 40 g Pon + 40 g Wt + 40 g Śr)",
+    "Pilos Feta grecka 200 g (zużywasz całą do Środy: 60 g Pon + 65 g Wt + 75 g Śr)",
     "Mix sałat z rukolą Chef Select 160 g (zużywasz cały: 50 g Pt + 50 g Sob + 60 g Pon)",
-    "Skyr waniliowy 1 kg (zużywasz 230 g: 80 g Sob + 150 g Wt)",
+    "Skyr waniliowy 1 kg (zużywasz 400 g: 80 g Sob + 120 g Wt + 200 g Śr)",
     "Mleko Łaciate bez laktozy 3,2% (kawa w domu 130 g/dzień + 40 ml do Carbonary)"
   ],
   "shoppingTrips": [
@@ -578,7 +578,7 @@
       "category": "Nabiał i jajka",
       "name": "Jajka",
       "amount": "6 szt.",
-      "note": "Zużyjesz 4 szt. (Sob 2 szt., Ndz 2 szt.)"
+      "note": "Zużyjesz całe 6 szt. (Sob 2 szt., Ndz 2 szt., Śr 2 szt. — zero resztek!)"
     },
     {
       "id": "w-mozz",
@@ -594,7 +594,7 @@
       "category": "Nabiał i jajka",
       "name": "Jogurt naturalny Zott Primo bez laktozy",
       "amount": "1 kubeczek (180 g)",
-      "note": "Kupione — 60 g Sob + 60 g Pon + 60 g Wt"
+      "note": "Kupione — 60 g Sob + 40 g Pon + 40 g Wt + 40 g Śr = całe 180 g!"
     },
     {
       "id": "w-feta",
@@ -602,7 +602,7 @@
       "category": "Nabiał i jajka",
       "name": "Feta grecki ser sałatkowy Pilos",
       "amount": "1 kostka (200 g)",
-      "note": "Kupione — 60 g Pon + 65 g Wt (75 g zostanie na Śr)"
+      "note": "Kupione — 60 g Pon + 65 g Wt + 75 g Śr = całe 200 g przed świętami!"
     },
     {
       "id": "w-ser",
@@ -681,8 +681,8 @@
       "trip": "weekend",
       "category": "Suche i dodatki",
       "name": "Orzechy nerkowca Alesto",
-      "amount": "min. 90 g",
-      "note": "Pt (30 g) + Pon (30 g) + Wt (30 g)"
+      "amount": "min. 120 g",
+      "note": "Pt (30 g) + Pon (30 g) + Wt (30 g) + Śr (30 g)"
     },
     {
       "id": "w-pestki",
@@ -690,7 +690,7 @@
       "category": "Suche i dodatki",
       "name": "Pestki dyni Alesto Selection",
       "amount": "1 paczka (200 g)",
-      "note": "Kupione — Pon (5 g) + Wt (10 g)"
+      "note": "Kupione — Pon (5 g) + Wt (5 g) + Śr (10 g)"
     },
     {
       "id": "w-maslo-o",
@@ -746,7 +746,7 @@
       "category": "Mięso",
       "name": "Mięso mielone z indyka",
       "amount": "1 tacka (400 g)",
-      "note": "Świeże prosto na sos na 4 porcje (Pon, Wt, Śr, Czw)"
+      "note": "Świeże prosto na sos na 3 porcje (Pon, Wt, Śr — całe 400 g zjedzone przed świętami!)"
     },
     {
       "id": "m-passata",
@@ -754,7 +754,7 @@
       "category": "Suche i dodatki",
       "name": "Passata pomidorowa",
       "amount": "1 kartonik/butelka (500 g)",
-      "note": "Cała do sosu z indykiem (4 porcje po 125 g)"
+      "note": "Cała do sosu z indykiem (3 porcje po ~167 g — koniec przed świętami!)"
     },
     {
       "id": "m-grani",
@@ -769,8 +769,8 @@
       "trip": "monday",
       "category": "Suche i dodatki",
       "name": "Makaron penne",
-      "amount": "min. 180 g",
-      "note": "Poniedziałek (95 g) + Wtorek (85 g)"
+      "amount": "min. 260 g",
+      "note": "Pon (95 g) + Wt (85 g) + Śr (80 g) — albo użyj reszty pełnoziarnistego spaghetti"
     },
     {
       "id": "m-pomidor",
@@ -1174,9 +1174,9 @@
       "name": "Poniedziałek",
       "mode": "Praca 6–12 · Trening · 4 posiłki + 2 kawy",
       "totals": {
-        "kcal": 1664,
-        "b": 110,
-        "t": 80,
+        "kcal": 1669,
+        "b": 115,
+        "t": 78,
         "w": 116
       },
       "meals": [
@@ -1235,25 +1235,25 @@
             }
           ],
           "macros": {
-            "kcal": 537,
+            "kcal": 510,
             "b": 53.6,
-            "t": 29.5,
+            "t": 26.5,
             "w": 9.0
           },
           "ingredients": [
             "180 g medalionów z kurczaka Rzeźnik (usmażonych w niedzielę — KONIEC tacki 700 g!)",
             "60 g Fety greckiej Pilos",
-            "5 g pestek dyni Alesto + 9 g oliwy z oliwek",
+            "5 g pestek dyni Alesto + 6 g oliwy z oliwek",
             "60 g miksu sałat z rukolą (koniec paczki 160 g!), 100 g pomidora, 80 g ogórka, 50 g papryki"
           ],
           "steps": [
             "Spakuj do pudełka sałatę, pokrojone warzywa, kurczaka, fetę i pestki dyni.",
-            "9 g oliwy z przyprawami wlej bezpośrednio przed jedzeniem."
+            "6 g oliwy z przyprawami wlej bezpośrednio przed jedzeniem."
           ]
         },
         {
           "id": "pon-3",
-          "title": "Makaron penne z indykiem mielonym i pomidorami",
+          "title": "Makaron penne z indykiem mielonym i pomidorami (1/3 sosu)",
           "badges": [
             {
               "label": "Obiad potreningowy ⚡",
@@ -1261,23 +1261,23 @@
             }
           ],
           "macros": {
-            "kcal": 607,
-            "b": 35.9,
-            "t": 15.2,
-            "w": 78.5
+            "kcal": 667,
+            "b": 42.1,
+            "t": 18.1,
+            "w": 80.2
           },
           "ingredients": [
-            "1/4 gotowego sosu z 400 g indyka mielonego (100 g mięsa, 125 g passaty, 40 g papryki, 4 g oliwy)",
+            "1/3 gotowego sosu z 400 g indyka mielonego (~133 g mięsa, 167 g passaty, 50 g papryki, 5 g oliwy)",
             "95 g makaronu penne (waga sucha)",
-            "60 g jogurtu naturalnego Zott Primo bez laktozy",
+            "40 g jogurtu naturalnego Zott Primo bez laktozy",
             "Oregano, bazylia, słodka papryka, sól, pieprz"
           ],
           "steps": [
-            "SOS NA 4 PORCJE: na 16 g oliwy podsmaż całe 400 g indyka mielonego z przyprawami i resztą papryki (~160 g), zalej całą passatą (500 g) i duś 10 min.",
-            "Podziel sos na 4 równe porcje (Pon, Wt, oraz 2 porcje do lodówki/zamrażarki na Śr–Czw).",
-            "Ugotuj 95 g penne, wymieszaj z 1 porcją sosu i na wyłączonym palniku wmieszaj 60 g jogurtu Zott Primo."
+            "SOS NA 3 PORCJE: na 15 g oliwy podsmaż całe 400 g indyka mielonego z przyprawami i resztą papryki (~150 g), zalej całą passatą (500 g) i duś 10 min.",
+            "Podziel sos na 3 równe porcje (Pon, Wt, Śr — całe mięso i passata zjedzone przed świętami!).",
+            "Ugotuj 95 g penne, wymieszaj z 1 porcją sosu i na wyłączonym palniku wmieszaj 40 g jogurtu Zott Primo."
           ],
-          "tip": "Podział sosu na 4 porcje (po 100 g indyka) idealnie spina białko i tłuszcz razem z dwiema kawami z mlekiem!"
+          "tip": "Gotujesz raz, a we wtorek i środę masz obiad w 5 minut — zero resztek przed Wigilią!"
         },
         {
           "id": "pon-4",
@@ -1289,13 +1289,13 @@
             }
           ],
           "macros": {
-            "kcal": 112,
-            "b": 2.0,
-            "t": 9.0,
-            "w": 4.2
+            "kcal": 84,
+            "b": 1.5,
+            "t": 6.8,
+            "w": 3.1
           },
           "ingredients": [
-            "20 g czekolady E. Wedel 80% Mocno Gorzka (ok. 3 kostki)"
+            "15 g czekolady E. Wedel 80% Mocno Gorzka (2–3 kostki)"
           ],
           "steps": [
             "Zjedz na spokojnie wieczorem — białko jest już idealnie domknięte (110 g), a czekolada dopełnia tłuszcze i kcal!"
@@ -1308,10 +1308,10 @@
       "name": "Wtorek",
       "mode": "Praca 6–12 · Trening · 4 posiłki + 2 kawy",
       "totals": {
-        "kcal": 1646,
-        "b": 108,
+        "kcal": 1642,
+        "b": 109,
         "t": 78,
-        "w": 122
+        "w": 120
       },
       "meals": [
         {
@@ -1369,15 +1369,15 @@
             }
           ],
           "macros": {
-            "kcal": 476,
-            "b": 37.8,
-            "t": 30.8,
-            "w": 10.5
+            "kcal": 448,
+            "b": 36.1,
+            "t": 28.6,
+            "w": 10.3
           },
           "ingredients": [
             "200 g (cały kubeczek) klasycznego serka wiejskiego Grani / Piątnica",
-            "65 g Fety greckiej Pilos (75 g z kostki zostaje na Środę)",
-            "10 g pestek dyni Alesto",
+            "65 g Fety greckiej Pilos (ostatnie 75 g zostaje na Środę!)",
+            "5 g pestek dyni Alesto",
             "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
           ],
           "steps": [
@@ -1388,7 +1388,7 @@
         },
         {
           "id": "wt-3",
-          "title": "Makaron penne z indykiem mielonym i pomidorami",
+          "title": "Makaron penne z indykiem mielonym i pomidorami (2/3 sosu)",
           "badges": [
             {
               "label": "Obiad potreningowy ⚡",
@@ -1396,19 +1396,19 @@
             }
           ],
           "macros": {
-            "kcal": 572,
-            "b": 34.7,
-            "t": 15.0,
-            "w": 71.3
+            "kcal": 631,
+            "b": 40.9,
+            "t": 18.0,
+            "w": 73.0
           },
           "ingredients": [
-            "2. porcja (1/4) gotowego sosu z indykiem z poniedziałku",
+            "2. porcja (1/3) gotowego sosu z indykiem z poniedziałku",
             "85 g makaronu penne (waga sucha)",
-            "60 g jogurtu naturalnego Zott Primo bez laktozy (KONIEC kubeczka 180 g!)"
+            "40 g jogurtu naturalnego Zott Primo bez laktozy (zostaje 40 g na Środę)"
           ],
           "steps": [
             "Ugotuj 85 g makaronu penne.",
-            "Podgrzej gotowy sos z poniedziałku, wymieszaj z makaronem i po zdjęciu z ognia dodaj ostatnie 60 g jogurtu Zott Primo."
+            "Podgrzej gotowy sos z poniedziałku, wymieszaj z makaronem i po zdjęciu z ognia dodaj 40 g jogurtu Zott Primo."
           ]
         },
         {
@@ -1421,17 +1421,149 @@
             }
           ],
           "macros": {
-            "kcal": 191,
-            "b": 17.2,
-            "t": 6.1,
-            "w": 16.1
+            "kcal": 155,
+            "b": 13.9,
+            "t": 5.0,
+            "w": 13.0
           },
           "ingredients": [
-            "150 g skyru waniliowego (z lodówki)",
-            "12 g masła orzechowego Go On 100% Smooth"
+            "120 g skyru waniliowego (z lodówki)",
+            "10 g masła orzechowego Go On 100% Smooth"
           ],
           "steps": [
             "Wymieszaj skyr z masłem orzechowym (ew. szczypta cynamonu)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sroda",
+      "name": "Środa",
+      "mode": "Praca 6–12 · Ostatni dzień przed Świętami · Zero-waste",
+      "totals": {
+        "kcal": 1648,
+        "b": 109,
+        "t": 79,
+        "w": 120
+      },
+      "meals": [
+        {
+          "id": "sr-1",
+          "title": "Orzechy nerkowca (Alesto)",
+          "badges": [
+            {
+              "label": "Praca 6:30–8:00",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 180,
+            "b": 6.2,
+            "t": 14.3,
+            "w": 5.9
+          },
+          "ingredients": [
+            "30 g orzechów nerkowca Alesto"
+          ],
+          "steps": []
+        },
+        {
+          "id": "sr-kawa",
+          "title": "Kawa w pracy + kawa w domu (mleko 3,2%)",
+          "badges": [
+            {
+              "label": "2 kawy dziennie",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 228,
+            "b": 12.2,
+            "t": 12.2,
+            "w": 17.9
+          },
+          "ingredients": [
+            "W pracy: 250 ml mleka Krasula 3,2% (150 kcal)",
+            "W domu: 130 g mleka Łaciate UHT bez laktozy 3,2% (78 kcal)"
+          ],
+          "steps": []
+        },
+        {
+          "id": "sr-2",
+          "title": "Sałatka z jajkami na twardo, Fetą Pilos i pestkami dyni",
+          "badges": [
+            {
+              "label": "Praca 10:00–11:30",
+              "type": ""
+            },
+            {
+              "label": "Na zimno",
+              "type": "cold"
+            }
+          ],
+          "macros": {
+            "kcal": 468,
+            "b": 31.3,
+            "t": 33.7,
+            "w": 7.3
+          },
+          "ingredients": [
+            "2 jajka na twardo (110 g — KONIEC wytłaczanki 6 szt.!)",
+            "75 g Fety greckiej Pilos (KONIEC kostki 200 g!)",
+            "10 g pestek dyni Alesto",
+            "60 g rzodkiewki, 80 g ogórka, 100 g pomidora, szczypiorek, sól, pieprz"
+          ],
+          "steps": [
+            "Ugotuj 2 jajka na twardo (wieczorem we wtorek lub rano), obierz i pokrój w ćwiartki.",
+            "Spakuj do pudełka z pokrojoną fetą, warzywami i pestkami dyni (bez dodatkowej oliwy — feta i żółtka dają już idealną pulę tłuszczu)."
+          ],
+          "tip": "Kończysz całą Fetę Pilos i wszystkie jajka — lodówka gotowa na Święta!"
+        },
+        {
+          "id": "sr-3",
+          "title": "Makaron penne z indykiem mielonym i pomidorami (3/3 sosu)",
+          "badges": [
+            {
+              "label": "Obiad potreningowy ⚡",
+              "type": "postworkout"
+            }
+          ],
+          "macros": {
+            "kcal": 614,
+            "b": 40.5,
+            "t": 17.9,
+            "w": 69.3
+          },
+          "ingredients": [
+            "3. (ostatnia!) porcja gotowego sosu z indykiem z poniedziałku — KONIEC sosu!",
+            "80 g makaronu penne (waga sucha; możesz też użyć 85 g pełnoziarnistego spaghetti Combino)",
+            "40 g jogurtu naturalnego Zott Primo bez laktozy (KONIEC kubeczka 180 g!)"
+          ],
+          "steps": [
+            "Ugotuj 80 g makaronu penne al dente.",
+            "Podgrzej ostatnią porcję sosu z indykiem, wymieszaj z makaronem i po zdjęciu z ognia dodaj ostatnie 40 g jogurtu Zott Primo."
+          ]
+        },
+        {
+          "id": "sr-4",
+          "title": "Skyr waniliowy (lekka kolacja przed Wigilią)",
+          "badges": [
+            {
+              "label": "Mini kolacja",
+              "type": ""
+            }
+          ],
+          "macros": {
+            "kcal": 158,
+            "b": 18.6,
+            "t": 0.4,
+            "w": 19.6
+          },
+          "ingredients": [
+            "200 g skyru waniliowego (z lodówki, opcjonalnie szczypta cynamonu)"
+          ],
+          "steps": [
+            "Zjedz na spokojnie wieczorem — idealnie domyka białko i węglowodany na równe 1648 kcal!"
           ]
         }
       ]
