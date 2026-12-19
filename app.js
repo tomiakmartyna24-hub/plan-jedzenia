@@ -15,7 +15,8 @@ const STORAGE_KEYS = {
   treadmill: 'pj_treadmill_v1',
   workouts: 'pj_workouts_v3',
   workoutHistory: 'pj_workout_history_v1',
-  planVersion: 'pj_plan_version_v1'
+  planVersion: 'pj_plan_version_v1',
+  cardioSpeedFix: 'pj_cardio_speed_fix_v1'
 };
 
 const DEFAULT_WORKOUTS = [
@@ -1047,6 +1048,49 @@ function isCardioSpeed(speedKmh) {
   return Number.isFinite(speedKmh) && speedKmh >= CARDIO_MIN_SPEED_KMH;
 }
 
+function getCurrentWeekStartKey() {
+  const now = new Date();
+  const dayOfWeek = (now.getDay() + 6) % 7; // Mon=0 .. Sun=6
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - dayOfWeek);
+  return dateKeyFromDate(monday);
+}
+
+function reconcileCardioForSlowSegments(force = false) {
+  if (!force && localStorage.getItem(STORAGE_KEYS.cardioSpeedFix) === '1') return;
+
+  const tmStore = loadJSON(STORAGE_KEYS.treadmill, {});
+  const weekStartKey = getCurrentWeekStartKey();
+  let removedCardioMin = 0;
+  let thisWeekCardioFromTm = 0;
+  let changed = false;
+
+  Object.keys(tmStore).forEach((dateKey) => {
+    const list = tmStore[dateKey];
+    if (!Array.isArray(list)) return;
+    list.forEach((seg) => {
+      const speed = Number(seg.speed);
+      const mins = Number(seg.minutes || 0);
+      if (seg.syncedCardio && !isCardioSpeed(speed)) {
+        seg.syncedCardio = false;
+        removedCardioMin += mins;
+        changed = true;
+      } else if (seg.syncedCardio && isCardioSpeed(speed) && dateKey >= weekStartKey) {
+        thisWeekCardioFromTm += mins;
+      }
+    });
+  });
+
+  if (changed) {
+    saveJSON(STORAGE_KEYS.treadmill, tmStore);
+    const curCardio = Number(loadJSON(STORAGE_KEYS.cardio, 0)) || 0;
+    const nextCardio = Math.max(thisWeekCardioFromTm, curCardio - removedCardioMin);
+    saveJSON(STORAGE_KEYS.cardio, nextCardio);
+  }
+
+  localStorage.setItem(STORAGE_KEYS.cardioSpeedFix, '1');
+}
+
 function syncCardioCheckboxForSpeed(speedVal) {
   const speed = parseFloat(String(speedVal).replace(',', '.'));
   const cb = document.getElementById('tm-sync-cardio');
@@ -1478,6 +1522,7 @@ document.getElementById('backup-import-file').addEventListener('change', (e) => 
       });
 
       if (restoredCount === 0) throw new Error('empty');
+      reconcileCardioForSlowSegments(true);
       renderMealsTab();
       renderShoppingTab();
       renderWorkoutTab();
@@ -1504,7 +1549,8 @@ document.getElementById('reset-cardio-btn').addEventListener('click', () => {
 document.getElementById('lock-btn').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEYS.unlocked);
   enteredPin = '';
-  initPinGate();
+  reconcileCardioForSlowSegments();
+initPinGate();
 });
 
 /* ---------- NAVIGATION & REFRESH ---------- */
@@ -1539,4 +1585,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+reconcileCardioForSlowSegments();
 initPinGate();
