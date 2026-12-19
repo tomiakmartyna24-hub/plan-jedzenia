@@ -1,5 +1,6 @@
 const PIN_HASH = 'b971f3f5'; // FNV-1a of "pj-pin-v1::<PIN>"
 const USER_HEIGHT_CM = 163;
+const CARDIO_MIN_SPEED_KMH = 3.5;
 
 const STORAGE_KEYS = {
   unlocked: 'pj_unlocked_v1',
@@ -1042,6 +1043,20 @@ function calcTreadmillSteps(minutes, speedKmh) {
   return Math.round(distanceM / stepM);
 }
 
+function isCardioSpeed(speedKmh) {
+  return Number.isFinite(speedKmh) && speedKmh >= CARDIO_MIN_SPEED_KMH;
+}
+
+function syncCardioCheckboxForSpeed(speedVal) {
+  const speed = parseFloat(String(speedVal).replace(',', '.'));
+  const cb = document.getElementById('tm-sync-cardio');
+  if (cb) cb.checked = isCardioSpeed(speed);
+  document.querySelectorAll('.speed-presets button[data-speed]').forEach((btn) => {
+    const presetSpeed = parseFloat(btn.dataset.speed);
+    btn.classList.toggle('is-active', Number.isFinite(speed) && Math.abs(presetSpeed - speed) < 0.01);
+  });
+}
+
 function getDayStepsSummary(key, watchStore, tmStore, waterStore) {
   const watch = Number(watchStore[key] || 0);
   const segments = tmStore[key] || [];
@@ -1171,9 +1186,10 @@ function renderTrackerTab() {
   segEl.innerHTML = segments
     .map((s) => {
       const km = ((s.speed * s.minutes) / 60).toFixed(1).replace('.', ',');
+      const cardioTag = s.syncedCardio ? ' <span class="tm-cardio-tag">cardio</span>' : '';
       return `
         <div class="tm-seg-row">
-          <span>${s.minutes} min · ${String(s.speed).replace('.', ',')} km/h (${km} km) → <strong>${formatNum(s.steps)} kr.</strong></span>
+          <span>${s.minutes} min · ${String(s.speed).replace('.', ',')} km/h (${km} km) → <strong>${formatNum(s.steps)} kr.</strong>${cardioTag}</span>
           <button type="button" class="delete-custom-btn" data-del-tm="${escapeHTML(s.id)}" aria-label="Usuń odcinek">✕</button>
         </div>
       `;
@@ -1194,7 +1210,7 @@ function renderTrackerTab() {
   const hrs = Math.floor(cardioMin / 60);
   const mins = cardioMin % 60;
   document.getElementById('cardio-goal-label').textContent = targets.cardioLabel || '2–2,5 h (120–150 min)';
-  document.getElementById('cardio-value').textContent = hrs > 0 ? `${hrs} h ${mins} min` : `${cardioMin} min`;
+  document.getElementById('cardio-value').textContent = hrs > 0 ? (mins > 0 ? `${hrs} h ${mins} min` : `${hrs} h`) : `${cardioMin} min`;
   document.getElementById('cardio-bar').style.width = `${Math.min(100, Math.round((cardioMin / cardioGoal) * 100))}%`;
 
   document.getElementById('plan-targets-info').innerHTML = `
@@ -1306,6 +1322,14 @@ document.getElementById('copy-steps-report-btn').addEventListener('click', async
   }
 });
 
+document.getElementById('tm-speed').addEventListener('input', (e) => {
+  syncCardioCheckboxForSpeed(e.target.value);
+});
+document.getElementById('tm-speed').addEventListener('change', (e) => {
+  syncCardioCheckboxForSpeed(e.target.value);
+});
+syncCardioCheckboxForSpeed(document.getElementById('tm-speed').value);
+
 document.getElementById('tm-add-btn').addEventListener('click', () => {
   const minutes = Math.max(1, parseInt(document.getElementById('tm-minutes').value, 10) || 0);
   const speed = Math.max(0.5, parseFloat(String(document.getElementById('tm-speed').value).replace(',', '.')) || 0);
@@ -1342,6 +1366,7 @@ document.getElementById('tab-tracker').addEventListener('click', (e) => {
   const presetBtn = e.target.closest('button[data-speed]');
   if (presetBtn) {
     document.getElementById('tm-speed').value = presetBtn.dataset.speed;
+    syncCardioCheckboxForSpeed(presetBtn.dataset.speed);
     return;
   }
 

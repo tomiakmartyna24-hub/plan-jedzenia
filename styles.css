@@ -678,10 +678,12 @@ details[open] > summary::before { rotate: 0deg; }
 .mini-field span { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.2rem; }
 .mini-field input { width: 100%; min-inline-size: 0; padding: 0.5rem 0.6rem; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-weight: 700; font-variant-numeric: tabular-nums; }
 .speed-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+.speed-presets .chip-btn.is-active { background: var(--pill-active-bg); border-color: var(--pill-active-bg); color: var(--pill-active-fg); }
 .sync-cardio-check { display: flex; align-items: center; gap: 0.55rem; margin-top: 0.55rem; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; }
 .sync-cardio-check input { width: 18px; height: 18px; accent-color: var(--green); }
 .treadmill-segments { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.65rem; }
 .tm-seg-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: var(--surface-2); border-radius: 12px; padding: 0.4rem 0.7rem; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.tm-cardio-tag { display: inline-block; margin-left: 0.3rem; padding: 0.08rem 0.4rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.68rem; font-weight: 700; vertical-align: middle; }
 
 .progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--green); transition: width 0.25s ease; }
