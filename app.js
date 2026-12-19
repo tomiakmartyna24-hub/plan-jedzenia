@@ -1069,7 +1069,7 @@ function reconcileCardioForSlowSegments(force = false) {
     const list = tmStore[dateKey];
     if (!Array.isArray(list)) return;
     list.forEach((seg) => {
-      const speed = Number(seg.speed);
+      const speed = parseFloat(String(seg.speed).replace(',', '.'));
       const mins = Number(seg.minutes || 0);
       if (seg.syncedCardio && !isCardioSpeed(speed)) {
         seg.syncedCardio = false;
@@ -1574,8 +1574,20 @@ document.querySelector('.bottom-nav').addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
 
-document.getElementById('refresh-btn').addEventListener('click', () => {
-  loadPlan(true);
+document.getElementById('refresh-btn').addEventListener('click', async () => {
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+  } catch {
+    // ignore SW update error
+  }
+  if (navigator.onLine) {
+    window.location.reload();
+  } else {
+    loadPlan(true);
+  }
 });
 
 /* ---------- SERVICE WORKER ---------- */

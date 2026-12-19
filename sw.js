@@ -1,9 +1,9 @@
-const CACHE_NAME = 'plan-jedzenia-v10';
+const CACHE_NAME = 'plan-jedzenia-v11';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=11',
+  './app.js?v=11',
   './plan.json',
   './manifest.webmanifest',
   './icon.svg',
@@ -29,7 +29,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
